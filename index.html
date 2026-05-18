@@ -8,9 +8,10 @@
         /* --- Tema Seni Liturgi Katolik (Gaya Elegan & Sakral) --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Georgia, serif; }
         
-        /* BACKGROUND UTAMA: Menggunakan gambar interior gereja katedral yang megah */
+        /* BACKGROUND FIX: Gambar interior Katedral Katolik yang megah (Pasti Muncul) */
         body { 
-            background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.85)), url('https://images.unsplash.com/photo-1548625361-155defe219f2?q=80&w=1200');
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), 
+                        url('https://images.wikimedia.org/wikipedia/commons/thumb/4/47/St._John_the_Baptist_Catholic_Church_%20Savannah%29_-_interior.jpg/1200px-St._John_the_Baptist_Catholic_Church_%20Savannah%29_-_interior.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -76,7 +77,6 @@
             text-align: left;
             transition: 0.3s; 
             box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
-            position: relative;
         }
         .nav-btn.active { color: #121212; background: #d4af37; border-color: #d4af37; }
         .nav-btn:hover:not(.active) { background: #2d3748; border-color: #d4af37; }
@@ -115,7 +115,6 @@
             cursor: pointer; 
             margin: 5px; 
             transition: 0.2s; 
-            position: relative;
         }
         .btn-gold:hover { background: #f3cf65; }
 
@@ -127,7 +126,7 @@
 
         /* --- Fitur (3) Persembahan Interaktif --- */
         .kantong-area { display: flex; justify-content: center; gap: 40px; margin: 30px 0; }
-        .kantong-box { text-align: center; cursor: pointer; transition: 0.3s; position: relative; padding: 10px; border-radius: 8px; }
+        .kantong-box { text-align: center; cursor: pointer; transition: 0.3s; padding: 10px; border-radius: 8px; }
         .kantong-box:hover { transform: scale(1.1); background: rgba(255,255,255,0.05); }
         .kantong-icon { font-size: 4rem; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
         .qris-display { display: none; margin-top: 20px; text-align: center; }
@@ -144,7 +143,7 @@
         /* --- Fitur (6) Kritik & Saran --- */
         .form-control { width: 100%; padding: 12px; background: #11141d; border: 1px solid #4a5568; border-radius: 8px; color: white; outline: none; margin-bottom: 12px; resize: vertical; }
         .ai-status { color: #ed64a6; font-style: italic; margin-bottom: 10px; font-size: 0.9rem; }
-        .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; position: relative; }
+        .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; }
 
         /* GELEMBUNG BALASAN AI (BUBBLE BOX) */
         .ai-response-box {
@@ -168,24 +167,21 @@
         @keyframes popUp { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
         /* -------------------------------------------------------------
-           CSS BARU: ANIMASI EFEK PARTIKEL SALIB (✝️) PAS TOMBOL DIPENCET 
+           CSS FIX: ANIMASI SALIB NON-STOP LANGSUNG KELUAR DI ATAS LAYAR
            ------------------------------------------------------------- */
         .salib-partikel {
             position: fixed;
             pointer-events: none;
-            font-size: 1.5rem;
-            color: #d4af37; /* Warna Emas Sakral */
-            text-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
-            z-index: 9999;
-            animation: hamburSalib 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            font-size: 1.8rem; /* Sedikit diperbesar biar jelas */
+            z-index: 99999;
+            animation: hamburSalib 0.7s ease-out forwards;
         }
         @keyframes hamburSalib {
             0% {
-                transform: translate(-50%, -50%) scale(0.5);
+                transform: translate(-50%, -50%) scale(0.4);
                 opacity: 1;
             }
             100% {
-                /* Bergerak acak ke atas dan menyamping sambil memudar */
                 transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2);
                 opacity: 0;
             }
@@ -381,61 +377,69 @@
     <script>
         let counterKritik = 0;
 
-        // FUNGSI UTAMA: MENAMPILKAN EFEK HAMBURAN EMOTICON SALIB DI SEKITAR CURSOR/CLICK
+        // FIX SCRIPT: SEKARANG SALIBNYA DIJAMIN KELUAR TEPAT DI TITIK SENTUHAN/KLIK
         function efekSalibMuncrat(e) {
-            // Ambil posisi koordinat klik sentuhan layar HP / Mouse Laptop
-            let xPos = e.clientX;
-            let yPos = e.clientY;
+            let xPos, yPos;
 
-            // Jika dipencet lewat keyboard/sistem tanpa koordinat, tembak ke tengah tombol
+            // Deteksi jika disentuh pakai jari di HP (Touchscreen) atau klik mouse biasa
+            if (e.touches && e.touches.length > 0) {
+                xPos = e.touches[0].clientX;
+                yPos = e.touches[0].clientY;
+            } else {
+                xPos = e.clientX;
+                yPos = e.clientY;
+            }
+
+            // Fallback pengaman jika koordinat bernilai 0 atau eror
             if (!xPos || xPos === 0) {
                 const rect = e.target.getBoundingClientRect();
                 xPos = rect.left + (rect.width / 2);
                 yPos = rect.top + (rect.height / 2);
             }
 
-            // Munculkan 6 partikel salib sekaligus setiap kali klik dilakukan
+            // Tembakkan 6 partikel salib memancar acak keluar
             for (let i = 0; i < 6; i++) {
                 const salib = document.createElement('span');
                 salib.classList.add('salib-partikel');
                 salib.innerText = '✝️';
 
-                // Tentukan koordinat awal kemunculan salib pas di titik klik
+                // Pasang koordinat tepat pada titik sentuh
                 salib.style.left = xPos + 'px';
                 salib.style.top = yPos + 'px';
 
-                // Atur arah hamburan acak (X ke samping, Y ke atas/bawah) lewat variabel CSS
-                const arahX = (Math.random() - 0.5) * 160 + 'px';
-                const arahY = (Math.random() - 0.7) * 160 + 'px'; // Lebih dominan melesat ke atas
+                // Arah hamburan acak kesamping dan keatas
+                const arahX = (Math.random() - 0.5) * 150 + 'px';
+                const arahY = (Math.random() - 0.7) * 150 + 'px';
                 salib.style.setProperty('--x', arahX);
                 salib.style.setProperty('--y', arahY);
 
                 document.body.appendChild(salib);
 
-                // Hapus elemen dari memori browser setelah animasi beres biar web tidak lemot
+                // Otomatis hapus element dari RAM browser setelah animasi selesai
                 setTimeout(() => {
                     salib.remove();
-                }, 800);
+                }, 700);
             }
         }
 
-        // Fungsi Membuka Sidebar Menu Pinggir
+        // Jalankan efek kesemua elemen button secara global agar anti-gagal
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.closest('.kantong-box') || e.target.classList.contains('menu-toggle')) {
+                efekSalibMuncrat(e);
+            }
+        });
+
         function bukaMenuSidebar(e) {
-            efekSalibMuncrat(e);
             document.getElementById('sidebar-menu').classList.add('active');
             document.getElementById('overlay-layar').classList.add('active');
         }
 
-        // Fungsi Menutup Sidebar Menu Pinggir
         function tutupMenuSidebar(e) {
-            if(e) efekSalibMuncrat(e);
             document.getElementById('sidebar-menu').classList.remove('active');
             document.getElementById('overlay-layar').classList.remove('active');
         }
 
-        // Fungsi Ketika Klik Menu di Sidebar
         function pilihMenu(idTab, e) {
-            efekSalibMuncrat(e);
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             
@@ -444,7 +448,6 @@
             
             e.currentTarget.classList.add('active');
             
-            // Tutup laci otomatis
             setTimeout(() => {
                 document.getElementById('sidebar-menu').classList.remove('active');
                 document.getElementById('overlay-layar').classList.remove('active');
@@ -452,7 +455,6 @@
         }
 
         function tampilLirik(jenis, e) {
-            efekSalibMuncrat(e);
             const wadahBox = document.getElementById('display-lirik-box');
             wadahBox.style.display = "block";
             if(window.lirikLagu && window.lirikLagu[jenis]) {
@@ -464,7 +466,6 @@
         }
 
         function sentuhKantong(nomor, e) {
-            efekSalibMuncrat(e);
             document.getElementById('qris-box').style.display = 'block';
             const teksTx = document.getElementById('tx-terimakasih');
             teksTx.style.display = 'block';
@@ -472,7 +473,6 @@
         }
 
         function prosesKritikAI(e) {
-            efekSalibMuncrat(e);
             const inputTeks = document.getElementById('kritik-input').value.trim();
             if(!inputTeks) {
                 alert("Kotak saran tidak boleh kosong!");
