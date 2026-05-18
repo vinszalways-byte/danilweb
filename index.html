@@ -3,299 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Friends - Private Room Chat</title>
+    <title>Sistem Informasi Jemaat Gereja</title>
     <style>
-        /* --- Desain Dasar --- */
+        /* --- Desain Tema Gereja (Bersih & Elegan) --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding-bottom: 60px; }
+        body { background: #f1f5f9; color: #1e293b; min-height: 100vh; padding-bottom: 60px; }
         
         .hero {
-            background-image: linear-gradient(rgba(15, 23, 42, 0.7), #0f172a), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200');
-            background-size: cover; background-position: center; height: 30vh;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1477672680933-0287a151330e?q=80&w=1200');
+            background-size: cover; background-position: center; height: 25vh;
             display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            color: white;
         }
-        .hero h1 { font-size: 2.5rem; color: #38bdf8; }
+        .hero h1 { font-size: 2.2rem; color: #fef08a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
 
         /* --- Navigasi Menu --- */
-        .nav-container { display: flex; justify-content: center; gap: 10px; margin: -20px auto 30px auto; background: #1e293b; padding: 8px; border-radius: 50px; width: max-content; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-        .nav-btn { padding: 10px 20px; font-weight: 600; color: #94a3b8; background: transparent; border: none; border-radius: 30px; cursor: pointer; }
-        .nav-btn.active { color: #0f172a; background: #38bdf8; }
+        .nav-container { display: flex; justify-content: center; gap: 10px; margin: -20px auto 30px auto; background: white; padding: 8px; border-radius: 50px; width: max-content; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .nav-btn { padding: 10px 25px; font-weight: 600; color: #64748b; background: transparent; border: none; border-radius: 30px; cursor: pointer; transition: 0.3s; }
+        .nav-btn.active { color: white; background: #1e3a8a; }
 
-        .container { max-width: 700px; margin: 0 auto; padding: 0 20px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
         .content-section { display: none; }
         .content-section.active { display: block; }
 
-        /* --- Komponen Kartu & Member --- */
-        .card { background: #1e293b; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .btn-blue { display: inline-block; background: #38bdf8; color: #0f172a; padding: 10px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; }
-        .btn-green { display: inline-block; background: #25d366; color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 15px; }
+        /* --- Komponen Kartu --- */
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .card h2 { color: #1e3a8a; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+        
+        .btn-gold { display: inline-block; background: #eab308; color: #1e293b; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-gold:hover { background: #ca8a04; }
 
-        .member-item { background: #1e293b; padding: 15px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-        .member-info { display: flex; align-items: center; gap: 15px; }
-        .member-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #38bdf8; }
-
-        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
-        .admin-card { background: #1e293b; border-radius: 15px; padding: 20px; text-align: center; }
-        .admin-img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 2px solid #ec4899; }
+        /* --- Tampilan List Jemaat --- */
+        .jemaat-item { background: white; padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 5px solid #1e3a8a; }
+        .jemaat-img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0; }
+        .jemaat-details h3 { color: #1e3a8a; font-size: 1.15rem; }
+        .jemaat-details p { color: #64748b; font-size: 0.9rem; }
 
         /* --- Formulir --- */
         .form-group { margin-bottom: 15px; text-align: left; }
-        .form-group label { display: block; margin-bottom: 5px; color: #94a3b8; }
-        .form-control { width: 100%; padding: 10px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; outline: none; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #475569; }
+        .form-control { width: 100%; padding: 11px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b; outline: none; font-size: 1rem; }
+        .form-control:focus { border-color: #1e3a8a; background: white; }
+
+        /* --- Tabel Jadwal --- */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: #1e3a8a; }
 
         /* --- Loading Animasi --- */
-        .verify-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.9); z-index: 200; justify-content: center; align-items: center; flex-direction: column; }
-        .spinner { width: 40px; height: 40px; border: 4px solid #334155; border-top: 4px solid #38bdf8; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        .loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 200; justify-content: center; align-items: center; flex-direction: column; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #cbd5e1; border-top: 4px solid #1e3a8a; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* --- POPUP CHAT BOX (ROOM PRIVAT) --- */
-        .chat-popup { display: none; position: fixed; bottom: 20px; right: 20px; width: 340px; height: 430px; background: #1e293b; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); flex-direction: column; z-index: 100; overflow: hidden; border: 1px solid #38bdf8; }
-        .chat-header { background: #38bdf8; color: #0f172a; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; }
-        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #111827; }
-        
-        .msg { padding: 8px 12px; border-radius: 10px; max-width: 80%; font-size: 0.9rem; word-wrap: break-word; color: white; }
-        .msg-left { background: #374151; align-self: flex-start; }
-        .msg-right { background: #0ea5e9; align-self: flex-end; }
-        .chat-input-area { display: flex; padding: 10px; background: #1e293b; gap: 5px; }
-        .chat-input-area input { flex: 1; padding: 8px; background: #0f172a; border: 1px solid #334155; border-radius: 5px; color: white; outline: none; }
     </style>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, push, onChildAdded, off } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        // Konfigurasi Firebase asli milik kamu
+        // Memakai Konfigurasi Proyek 'gereja-825c4' milikmu
         const firebaseConfig = {
-            apiKey: "AIzaSyCW2fd2Fu8n2fm9decYsGLrL3isKoTQjq4",
-            authDomain: "virtual-f0eae.firebaseapp.com",
-            databaseURL: "https://virtual-f0eae-default-rtdb.firebaseio.com",
-            projectId: "virtual-f0eae",
-            storageBucket: "virtual-f0eae.firebasestorage.app",
-            messagingSenderId: "599360005024",
-            appId: "1:599360005024:web:98001046bf77bdd969bac5"
+            apiKey: "AIzaSyD7nh_7pnFBa7ZBIKJ_j8gePk9a1tSc0-o",
+            authDomain: "gereja-825c4.firebaseapp.com",
+            databaseURL: "https://gereja-825c4-default-rtdb.firebaseio.com",
+            projectId: "gereja-825c4",
+            storageBucket: "gereja-825c4.firebasestorage.app",
+            messagingSenderId: "435389650745",
+            appId: "1:435389650745:web:13352f2f35985055263ae8"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-        const memberRef = ref(db, "pendaftar_member");
+        const jemaatRef = ref(db, "data_jemaat");
 
-        let currentActiveRef = null; // Menyimpan referensi chat room yang sedang dibuka
-
-        // Fungsi Global untuk membuat/menghubungkan Kamar Obrolan Pribadi (Private Room)
-        window.bukaKamarChatPrivat = function(namaTujuan) {
-            const namaSaya = document.getElementById("nama-saya").value.trim();
-            if (!namaSaya) {
-                alert("Silakan isi dulu 'Nama Kamu' di kolom atas kotak chat sebelum mengobrol!");
-                document.getElementById("popup-chat").style.display = "flex";
-                document.getElementById("nama-saya").focus();
-                return;
-            }
-
-            if(namaSaya.toLowerCase() === namaTujuan.toLowerCase()){
-                alert("Kamu tidak bisa chat dengan dirimu sendiri!");
-                return;
-            }
-
-            // Membuat ID Unik Kamar Chat agar urutan nama tidak merusak room (misal: "Alex-Daniel" akan sama dengan "Daniel-Alex")
-            const roomID = [namaSaya.toLowerCase(), namaTujuan.toLowerCase()].sort().join("_xxx_");
-            
-            // Update nama judul di header chat popup
-            document.getElementById("judul-chat-room").innerText = `Chat: ${namaTujuan}`;
-            document.getElementById("popup-chat").style.display = "flex";
-
-            // Reset tampilan kotak pesan lama sebelum memuat pesan di kamar baru
-            const wadahChat = document.getElementById("kotak-pesan");
-            wadahChat.innerHTML = "";
-
-            // Matikan pendengar database kamar sebelumnya jika ada
-            if(currentActiveRef) { off(currentActiveRef); }
-
-            // Hubungkan ke jalur database kamar chat privat yang baru
-            currentActiveRef = ref(db, `private_rooms/${roomID}`);
-
-            // Dengarkan pesan khusus di kamar privat ini secara real-time
-            onChildAdded(currentActiveRef, (data) => {
-                const isi = data.val();
-                const posisiKanal = isi.pengirim.toLowerCase() === namaSaya.toLowerCase() ? "msg-right" : "msg-left";
-                const namaTampil = isi.pengirim.toLowerCase() === namaSaya.toLowerCase() ? "Kamu" : isi.pengirim;
-
-                wadahChat.innerHTML += `
-                    <div class="msg ${posisiKanal}">
-                        <span style="font-size: 10px; color: #94a3b8; display: block;">${namaTampil}</span>
-                        ${isi.pesan}
-                    </div>`;
-                wadahChat.scrollTop = wadahChat.scrollHeight;
-            });
-
-            // Daftarkan fungsi kirim pesan khusus untuk kamar ini
-            window.kirimPesanKeRoomID = function(teks) {
-                push(currentActiveRef, { pengirim: namaSaya, pesan: teks, waktu: Date.now() });
-            };
+        // Fungsi kirim data jemaat baru ke database
+        window.simpanJemaatKeFirebase = function(nama, wilayah, fotoBase64) {
+            push(jemaatRef, { nama: nama, wilayah: wilayah, foto: fotoBase64, tglDaftar: Date.now() });
         };
 
-        // Fungsi Global untuk Simpan Member Baru ke Cloud Database
-        window.tambahMemberFirebase = function(nama, hobi, fotoBase64) {
-            push(memberRef, { nama: nama, hobi: hobi, foto: fotoBase64 });
-        };
-
-        // LISTEN MEMBER: Mengambil daftar member dari database secara otomatis
-        const wadahMember = document.getElementById("member-container");
-        onChildAdded(memberRef, (data) => {
-            const member = data.val();
+        // Otomatis load jemaat dari database dan tampilkan di tab Data Jemaat
+        const wadahJemaat = document.getElementById("jemaat-container");
+        onChildAdded(jemaatRef, (data) => {
+            const jemaat = data.val();
             const cetakHTML = `
-                <div class="member-item">
-                    <div class="member-info">
-                        <img src="${member.foto}" class="member-img">
-                        <h3>${member.nama}</h3>
+                <div class="jemaat-item">
+                    <img src="${jemaat.foto}" class="jemaat-img">
+                    <div class="jemaat-details">
+                        <h3>${jemaat.nama}</h3>
+                        <p>Wilayah/Sektor Pelayanan: <strong>${jemaat.wilayah}</strong></p>
                     </div>
-                    <button class="btn-blue" onclick="bukaKamarChatPrivat('${member.nama}')">Hubungi</button>
                 </div>`;
-            wadahMember.insertAdjacentHTML('beforeend', cetakHTML);
+            wadahJemaat.insertAdjacentHTML('beforeend', cetakHTML);
         });
     </script>
 </head>
 <body>
 
-    <audio id="bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
-
-    <div class="verify-overlay" id="verify-layer">
+    <div class="loading-overlay" id="loading-layer">
         <div class="spinner"></div>
-        <h2>Memverifikasi & Menyimpan ke Cloud...</h2>
+        <h3>Memproses & Menyimpan Data...</h3>
     </div>
 
     <div class="hero">
-        <h1>Virtual Friends</h1>
-        <p>Aplikasi Chat Real-time Berbasis Private Room</p>
+        <h1>Sistem Informasi & Data Jemaat</h1>
+        <p>Gereja Persekutuan Kudus</p>
     </div>
 
     <div class="nav-container">
-        <button class="nav-btn active" onclick="bukaTab('link-grup')">Link Grup</button>
-        <button class="nav-btn" onclick="bukaTab('member')">Member</button>
-        <button class="nav-btn" onclick="bukaTab('admin')">Admin</button>
-        <button class="nav-btn" onclick="bukaTab('daftarkan')">Daftarkan</button>
+        <button class="nav-btn active" onclick="bukaTab('beranda')">Beranda</button>
+        <button class="nav-btn" onclick="bukaTab('data-jemaat')">Data Jemaat</button>
+        <button class="nav-btn" onclick="bukaTab('daftar-baru')">Pendaftaran Jemaat</button>
     </div>
 
     <div class="container">
-        <div class="content-section active" id="link-grup">
+        <div class="content-section active" id="beranda">
             <div class="card">
-                <h2>Gabung Grup WhatsApp</h2>
-                <a href="https://chat.whatsapp.com/GZw2PZHI6vE76mT3NowEoE" target="_blank" class="btn-green" onclick="document.getElementById('bg-music').play()">👉 MASUK GRUP 👈</a>
+                <h2>Jadwal Ibadah / Misa Pekan Ini</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sesi Ibadah</th>
+                            <th>Hari & Waktu</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ibadah Umum 1</strong></td>
+                            <td>Minggu, 06:00 WIB</td>
+                            <td>Tatap Muka / Live Streaming</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ibadah Umum 2</strong></td>
+                            <td>Minggu, 09:00 WIB</td>
+                            <td>Tatap Muka & Perjamuan Kudus</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ibadah Pemuda (Youth)</strong></td>
+                            <td>Sabtu, 17:00 WIB</td>
+                            <td>Gedung Serbaguna</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Warta & Pengumuman</h2>
+                <p style="line-height: 1.6; color: #475569;">
+                    Diberitahukan kepada seluruh jemaat bahwa latihan paduan suara untuk persiapan hari raya akan dilaksanakan setiap hari Kamis pukul 19:00 WIB di ruang konsistori. Harap seluruh anggota mengambil bagian.
+                </p>
             </div>
         </div>
 
-        <div class="content-section" id="member">
-            <h2>Daftar Member Aktif</h2>
-            <div id="member-container" style="margin-top: 15px;">
-                <div class="member-item">
-                    <div class="member-info"><img src="https://via.placeholder.com/150/00e676/ffffff?text=Daniel" class="member-img"><h3>Daniel</h3></div>
-                    <button class="btn-blue" onclick="bukaKamarChatPrivat('Daniel')">Hubungi</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section" id="admin">
-            <div class="admin-grid">
-                <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 1</h3></div>
-                <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 2</h3></div>
-            </div>
-        </div>
-
-        <div class="content-section" id="daftarkan">
-            <div class="card" style="text-align: left;">
-                <h2 style="text-align: center; margin-bottom: 15px;">Pendaftaran</h2>
-                <form id="regForm" onsubmit="handleRegister(event)">
-                    <div class="form-group"><label>Nama Lengkap</label><input type="text" id="reg-name" class="form-control" required></div>
-                    <div class="form-group"><label>Hobi</label><input type="text" id="reg-hobby" class="form-control" required></div>
-                    <div class="form-group"><label>Foto Profil</label><input type="file" id="reg-photo" class="form-control" accept="image/*" required></div>
-                    
-                    <div class="form-group">
-                        <label>Kuis Keamanan</label>
-                        <div id="math-question" style="background:#0f172a; padding:10px; border-radius:8px; text-align:center; font-weight:bold; color:#f43f5e; margin-bottom:10px;"></div>
-                        <input type="number" id="math-answer" class="form-control" placeholder="Jawab soal di atas" required>
+        <div class="content-section" id="data-jemaat">
+            <div class="card">
+                <h2>Daftar Jemaat Terregistrasi</h2>
+                <p style="color: #64748b; margin-bottom: 15px; font-size: 0.9rem;">Data di bawah ini tersimpan secara permanen di Cloud Firebase.</p>
+                <div id="jemaat-container">
                     </div>
-                    <button type="submit" class="btn-blue" style="width: 100%; padding: 12px;">Daftar Sekarang</button>
+            </div>
+        </div>
+
+        <div class="content-section" id="daftar-baru">
+            <div class="card">
+                <h2>Formulir Registrasi Jemaat</h2>
+                <p style="color: #64748b; margin-bottom: 20px;">Silakan isi formulir di bawah ini dengan data yang valid untuk keperluan sensus jemaat.</p>
+                
+                <form id="gerejaForm" onsubmit="handleDaftarGereja(event)">
+                    <div class="form-group">
+                        <label>Nama Lengkap Jemaat</label>
+                        <input type="text" id="jemaat-name" class="form-control" placeholder="Contoh: Yohanes Pembaptis" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Wilayah / Sektor Pelayanan</label>
+                        <input type="text" id="jemaat-region" class="form-control" placeholder="Contoh: Wilayah Yerusalem / Sektor 3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto Kartu Identitas / Foto Profil</label>
+                        <input type="file" id="jemaat-photo" class="form-control" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn-gold" style="width: 100%; margin-top: 10px;">Kirim Data Pendaftaran</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <div class="chat-popup" id="popup-chat">
-        <div class="chat-header">
-            <span id="judul-chat-room">Obrolan Pribadi</span>
-            <span style="cursor: pointer;" onclick="tutupChatPopup()">✖</span>
-        </div>
-        <div style="padding: 8px; background: #0f172a; border-bottom: 1px solid #334155;">
-            <input type="text" id="nama-saya" class="form-control" placeholder="Masukkan nama kamu di sini..." style="padding: 5px; text-align: center;">
-        </div>
-        <div class="chat-messages" id="kotak-pesan"></div>
-        <div class="chat-input-area">
-            <input type="text" id="input-teks" placeholder="Ketik pesan pribadi...">
-            <button class="btn-blue" style="margin: 0; padding: 0 15px; border-radius: 5px;" onclick="eksekusiKirim()">Kirim</button>
-        </div>
-    </div>
-
     <script>
-        let mathResult = 0;
-
         function bukaTab(idTab) {
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             const targetSection = document.getElementById(idTab);
             if(targetSection) targetSection.classList.add('active');
             event.currentTarget.classList.add('active');
-            if(idTab === 'daftarkan') generateMathQuestion();
         }
 
-        function tutupChatPopup() { document.getElementById("popup-chat").style.display = "none"; }
-
-        function generateMathQuestion() {
-            const n1 = Math.floor(Math.random() * 10) + 1;
-            const n2 = Math.floor(Math.random() * 10) + 1;
-            mathResult = n1 + n2;
-            document.getElementById('math-question').innerText = `Berapa hasil dari: ${n1} + ${n2} ?`;
-        }
-
-        function eksekusiKirim() {
-            const teks = document.getElementById("input-teks").value.trim();
-            if(!teks) return;
-
-            if(typeof window.kirimPesanKeRoomID === "function") {
-                window.kirimPesanKeRoomID(teks);
-                document.getElementById("input-teks").value = "";
-            } else {
-                alert("Pilih member yang ingin dihubungi terlebih dahulu!");
-            }
-        }
-
-        document.getElementById("input-teks").addEventListener("keypress", function(e) {
-            if(e.key === "Enter") eksekusiKirim();
-        });
-
-        function handleRegister(e) {
+        function handleDaftarGereja(e) {
             e.preventDefault();
-            const ans = parseInt(document.getElementById('math-answer').value);
-            if(ans !== mathResult) {
-                alert("Jawaban kuis salah!");
-                generateMathQuestion();
-                return;
-            }
+            const name = document.getElementById('jemaat-name').value.trim();
+            const region = document.getElementById('jemaat-region').value.trim();
+            const photoFile = document.getElementById('jemaat-photo').files[0];
 
-            const name = document.getElementById('reg-name').value.trim();
-            const hobby = document.getElementById('reg-hobby').value.trim();
-            const photo = document.getElementById('reg-photo').files[0];
-
-            document.getElementById('verify-layer').style.display = 'flex';
+            document.getElementById('loading-layer').style.display = 'flex';
 
             const reader = new FileReader();
             reader.onload = function(uploadEvent) {
-                window.tambahMemberFirebase(name, hobby, uploadEvent.target.result);
-                document.getElementById('regForm').reset();
-                document.getElementById('verify-layer').style.display = 'none';
+                // Panggil fungsi Firebase global
+                window.simpanJemaatKeFirebase(name, region, uploadEvent.target.result);
                 
-                alert("Member sukses didaftarkan ke cloud database!");
-                bukaTab('member');
+                document.getElementById('gerejaForm').reset();
+                document.getElementById('loading-layer').style.display = 'none';
+                
+                alert("Data jemaat berhasil diverifikasi dan disimpan!");
+                bukaTab('data-jemaat');
+                
+                // Setel tombol navigasi ke tab kedua secara visual
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
             };
-            if(photo) reader.readAsDataURL(photo);
+
+            if(photoFile) {
+                reader.readAsDataURL(photoFile);
+            }
         }
     </script>
 </body>
