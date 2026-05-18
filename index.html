@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Friends - Firebase Version</title>
+    <title>Virtual Friends - Private Room Chat</title>
     <style>
-        /* --- Desain Dasar (Gaya Gelap Keren) --- */
+        /* --- Desain Dasar --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background: #0f172a; color: #f8fafc; min-height: 100vh; padding-bottom: 60px; }
         
@@ -48,8 +48,8 @@
         .spinner { width: 40px; height: 40px; border: 4px solid #334155; border-top: 4px solid #38bdf8; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* --- POPUP CHAT BOX --- */
-        .chat-popup { display: none; position: fixed; bottom: 20px; right: 20px; width: 340px; height: 400px; background: #1e293b; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); flex-direction: column; z-index: 100; overflow: hidden; border: 1px solid #38bdf8; }
+        /* --- POPUP CHAT BOX (ROOM PRIVAT) --- */
+        .chat-popup { display: none; position: fixed; bottom: 20px; right: 20px; width: 340px; height: 430px; background: #1e293b; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); flex-direction: column; z-index: 100; overflow: hidden; border: 1px solid #38bdf8; }
         .chat-header { background: #38bdf8; color: #0f172a; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; }
         .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #111827; }
         
@@ -62,7 +62,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, push, onChildAdded, off } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         // Konfigurasi Firebase asli milik kamu
         const firebaseConfig = {
@@ -77,25 +77,80 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-        const dbRef = ref(db, "live_chats");
+        const memberRef = ref(db, "pendaftar_member");
 
-        window.kirimPesanFirebase = function(nama, teks) {
-            push(dbRef, { pengirim: nama, pesan: teks, waktu: Date.now() });
+        let currentActiveRef = null; // Menyimpan referensi chat room yang sedang dibuka
+
+        // Fungsi Global untuk membuat/menghubungkan Kamar Obrolan Pribadi (Private Room)
+        window.bukaKamarChatPrivat = function(namaTujuan) {
+            const namaSaya = document.getElementById("nama-saya").value.trim();
+            if (!namaSaya) {
+                alert("Silakan isi dulu 'Nama Kamu' di kolom atas kotak chat sebelum mengobrol!");
+                document.getElementById("popup-chat").style.display = "flex";
+                document.getElementById("nama-saya").focus();
+                return;
+            }
+
+            if(namaSaya.toLowerCase() === namaTujuan.toLowerCase()){
+                alert("Kamu tidak bisa chat dengan dirimu sendiri!");
+                return;
+            }
+
+            // Membuat ID Unik Kamar Chat agar urutan nama tidak merusak room (misal: "Alex-Daniel" akan sama dengan "Daniel-Alex")
+            const roomID = [namaSaya.toLowerCase(), namaTujuan.toLowerCase()].sort().join("_xxx_");
+            
+            // Update nama judul di header chat popup
+            document.getElementById("judul-chat-room").innerText = `Chat: ${namaTujuan}`;
+            document.getElementById("popup-chat").style.display = "flex";
+
+            // Reset tampilan kotak pesan lama sebelum memuat pesan di kamar baru
+            const wadahChat = document.getElementById("kotak-pesan");
+            wadahChat.innerHTML = "";
+
+            // Matikan pendengar database kamar sebelumnya jika ada
+            if(currentActiveRef) { off(currentActiveRef); }
+
+            // Hubungkan ke jalur database kamar chat privat yang baru
+            currentActiveRef = ref(db, `private_rooms/${roomID}`);
+
+            // Dengarkan pesan khusus di kamar privat ini secara real-time
+            onChildAdded(currentActiveRef, (data) => {
+                const isi = data.val();
+                const posisiKanal = isi.pengirim.toLowerCase() === namaSaya.toLowerCase() ? "msg-right" : "msg-left";
+                const namaTampil = isi.pengirim.toLowerCase() === namaSaya.toLowerCase() ? "Kamu" : isi.pengirim;
+
+                wadahChat.innerHTML += `
+                    <div class="msg ${posisiKanal}">
+                        <span style="font-size: 10px; color: #94a3b8; display: block;">${namaTampil}</span>
+                        ${isi.pesan}
+                    </div>`;
+                wadahChat.scrollTop = wadahChat.scrollHeight;
+            });
+
+            // Daftarkan fungsi kirim pesan khusus untuk kamar ini
+            window.kirimPesanKeRoomID = function(teks) {
+                push(currentActiveRef, { pengirim: namaSaya, pesan: teks, waktu: Date.now() });
+            };
         };
 
-        const wadahChat = document.getElementById("kotak-pesan");
-        onChildAdded(dbRef, (data) => {
-            const isi = data.val();
-            const namaSaya = document.getElementById("nama-saya").value.trim() || "Anonim";
-            const posisiKanal = isi.pengirim === namaSaya ? "msg-right" : "msg-left";
-            const namaTampil = isi.pengirim === namaSaya ? "Kamu" : isi.pengirim;
+        // Fungsi Global untuk Simpan Member Baru ke Cloud Database
+        window.tambahMemberFirebase = function(nama, hobi, fotoBase64) {
+            push(memberRef, { nama: nama, hobi: hobi, foto: fotoBase64 });
+        };
 
-            wadahChat.innerHTML += `
-                <div class="msg ${posisiKanal}">
-                    <span style="font-size: 10px; color: #94a3b8; display: block;">${namaTampil}</span>
-                    ${isi.pesan}
+        // LISTEN MEMBER: Mengambil daftar member dari database secara otomatis
+        const wadahMember = document.getElementById("member-container");
+        onChildAdded(memberRef, (data) => {
+            const member = data.val();
+            const cetakHTML = `
+                <div class="member-item">
+                    <div class="member-info">
+                        <img src="${member.foto}" class="member-img">
+                        <h3>${member.nama}</h3>
+                    </div>
+                    <button class="btn-blue" onclick="bukaKamarChatPrivat('${member.nama}')">Hubungi</button>
                 </div>`;
-            wadahChat.scrollTop = wadahChat.scrollHeight;
+            wadahMember.insertAdjacentHTML('beforeend', cetakHTML);
         });
     </script>
 </head>
@@ -105,12 +160,12 @@
 
     <div class="verify-overlay" id="verify-layer">
         <div class="spinner"></div>
-        <h2>Memverifikasi Data Pendaftaran...</h2>
+        <h2>Memverifikasi & Menyimpan ke Cloud...</h2>
     </div>
 
     <div class="hero">
         <h1>Virtual Friends</h1>
-        <p>Aplikasi Chat Real-time Berbasis Firebase</p>
+        <p>Aplikasi Chat Real-time Berbasis Private Room</p>
     </div>
 
     <div class="nav-container">
@@ -133,11 +188,7 @@
             <div id="member-container" style="margin-top: 15px;">
                 <div class="member-item">
                     <div class="member-info"><img src="https://via.placeholder.com/150/00e676/ffffff?text=Daniel" class="member-img"><h3>Daniel</h3></div>
-                    <button class="btn-blue" onclick="bukaChatPopup()">Hubungi</button>
-                </div>
-                <div class="member-item">
-                    <div class="member-info"><img src="https://via.placeholder.com/150/ff4545/ffffff?text=Alex" class="member-img"><h3>Alex</h3></div>
-                    <button class="btn-blue" onclick="bukaChatPopup()">Hubungi</button>
+                    <button class="btn-blue" onclick="bukaKamarChatPrivat('Daniel')">Hubungi</button>
                 </div>
             </div>
         </div>
@@ -146,10 +197,6 @@
             <div class="admin-grid">
                 <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 1</h3></div>
                 <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 2</h3></div>
-                <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 3</h3></div>
-                <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 4</h3></div>
-                <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 5</h3></div>
-                <div class="admin-card"><img src="https://via.placeholder.com/150" class="admin-img"><h3>Admin 6</h3></div>
             </div>
         </div>
 
@@ -174,16 +221,16 @@
 
     <div class="chat-popup" id="popup-chat">
         <div class="chat-header">
-            <span>Obrolan Komunitas</span>
+            <span id="judul-chat-room">Obrolan Pribadi</span>
             <span style="cursor: pointer;" onclick="tutupChatPopup()">✖</span>
         </div>
         <div style="padding: 8px; background: #0f172a; border-bottom: 1px solid #334155;">
-            <input type="text" id="nama-saya" class="form-control" placeholder="Isi nama kamu dulu..." style="padding: 5px; text-align: center;">
+            <input type="text" id="nama-saya" class="form-control" placeholder="Masukkan nama kamu di sini..." style="padding: 5px; text-align: center;">
         </div>
         <div class="chat-messages" id="kotak-pesan"></div>
         <div class="chat-input-area">
-            <input type="text" id="input-teks" placeholder="Ketik pesan di sini...">
-            <button class="btn-blue" style="margin: 0; padding: 0 15px; border-radius: 5px;" onclick="kirimPesan()">Kirim</button>
+            <input type="text" id="input-teks" placeholder="Ketik pesan pribadi...">
+            <button class="btn-blue" style="margin: 0; padding: 0 15px; border-radius: 5px;" onclick="eksekusiKirim()">Kirim</button>
         </div>
     </div>
 
@@ -199,7 +246,6 @@
             if(idTab === 'daftarkan') generateMathQuestion();
         }
 
-        function bukaChatPopup() { document.getElementById("popup-chat").style.display = "flex"; }
         function tutupChatPopup() { document.getElementById("popup-chat").style.display = "none"; }
 
         function generateMathQuestion() {
@@ -209,58 +255,47 @@
             document.getElementById('math-question').innerText = `Berapa hasil dari: ${n1} + ${n2} ?`;
         }
 
-        function kirimPesan() {
-            const nama = document.getElementById("nama-saya").value.trim();
+        function eksekusiKirim() {
             const teks = document.getElementById("input-teks").value.trim();
-            if(!nama) return alert("Silakan isi nama kamu terlebih dahulu di kolom atas!");
             if(!teks) return;
-            window.kirimPesanFirebase(nama, teks);
-            document.getElementById("input-teks").value = ""; 
+
+            if(typeof window.kirimPesanKeRoomID === "function") {
+                window.kirimPesanKeRoomID(teks);
+                document.getElementById("input-teks").value = "";
+            } else {
+                alert("Pilih member yang ingin dihubungi terlebih dahulu!");
+            }
         }
 
         document.getElementById("input-teks").addEventListener("keypress", function(e) {
-            if(e.key === "Enter") kirimPesan();
+            if(e.key === "Enter") eksekusiKirim();
         });
 
-        // Logika Pendaftaran dengan Animasi, Kuis, dan Upload Foto lokal
         function handleRegister(e) {
             e.preventDefault();
             const ans = parseInt(document.getElementById('math-answer').value);
             if(ans !== mathResult) {
-                alert("Jawaban kuis salah! Silakan coba lagi.");
+                alert("Jawaban kuis salah!");
                 generateMathQuestion();
                 return;
             }
 
-            const name = document.getElementById('reg-name').value;
+            const name = document.getElementById('reg-name').value.trim();
+            const hobby = document.getElementById('reg-hobby').value.trim();
             const photo = document.getElementById('reg-photo').files[0];
 
             document.getElementById('verify-layer').style.display = 'flex';
 
-            setTimeout(() => {
-                const reader = new FileReader();
-                reader.onload = function(uploadEvent) {
-                    const cetakHTML = `
-                        <div class="member-item">
-                            <div class="member-info">
-                                <img src="${uploadEvent.target.result}" class="member-img">
-                                <h3>${name}</h3>
-                            </div>
-                            <button class="btn-blue" onclick="bukaChatPopup()">Hubungi</button>
-                        </div>`;
-                    
-                    document.getElementById("member-container").insertAdjacentHTML('beforeend', cetakHTML);
-                    document.getElementById('regForm').reset();
-                    document.getElementById('verify-layer').style.display = 'none';
-                    
-                    alert("Berhasil Terdaftar!");
-                    bukaTab('member');
-                    
-                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-                    document.querySelectorAll('.nav-btn')[1].classList.add('active');
-                };
-                if(photo) reader.readAsDataURL(photo);
-            }, 1500); 
+            const reader = new FileReader();
+            reader.onload = function(uploadEvent) {
+                window.tambahMemberFirebase(name, hobby, uploadEvent.target.result);
+                document.getElementById('regForm').reset();
+                document.getElementById('verify-layer').style.display = 'none';
+                
+                alert("Member sukses didaftarkan ke cloud database!");
+                bukaTab('member');
+            };
+            if(photo) reader.readAsDataURL(photo);
         }
     </script>
 </body>
