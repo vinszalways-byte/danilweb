@@ -17,9 +17,10 @@
             color: #e2e8f0; 
             min-height: 100vh; 
             padding-bottom: 60px; 
+            overflow-x: hidden;
         }
         
-        /* 1. Header Hero */
+        /* Header Hero */
         .hero {
             padding: 40px 20px 20px 20px;
             text-align: center;
@@ -29,7 +30,7 @@
         .hero h1 { font-size: 2rem; color: #d4af37; font-family: Georgia, serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.9); padding: 0 10px; }
         .hero p { color: #cbd5e0; margin-top: 5px; font-style: italic; text-shadow: 1px 1px 2px black; }
 
-        /* FITUR BARU: TOMBOL MENU GARIS TIGA (HAMBURGER) */
+        /* TOMBOL MENU GARIS TIGA (HAMBURGER) */
         .menu-toggle {
             position: absolute;
             top: 20px;
@@ -37,26 +38,67 @@
             font-size: 2rem;
             color: #d4af37;
             cursor: pointer;
-            z-index: 100;
+            z-index: 1001;
             user-select: none;
+            transition: 0.3s;
+        }
+        .menu-toggle:hover { color: #f3cf65; }
+
+        /* FITUR BARU: NAVIGASI MENU DI PINGGIR (SIDEBAR) */
+        .nav-sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px; /* Tersembunyi di luar layar sebelah kiri */
+            width: 280px;
+            height: 100vh;
+            background: rgba(18, 18, 18, 0.98);
+            border-right: 2px solid #d4af37;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.7);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 80px 20px 20px 20px;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.05, 0.74, 0.2, 1);
+        }
+        /* Ketika sidebar aktif / terbuka */
+        .nav-sidebar.active {
+            left: 0;
         }
 
-        /* BANNER NAVIGASI (Bisa disembunyikan/muncul lewat menu garis tiga) */
-        .nav-container { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            gap: 8px; 
-            margin: 20px auto; 
-            max-width: 95%;
-            transition: all 0.3s ease;
+        /* Tombol Navigasi di dalam Sidebar */
+        .nav-btn { 
+            width: 100%;
+            padding: 14px 18px; 
+            font-weight: bold; 
+            color: #e2e8f0; 
+            background: #1a202c; 
+            border: 1px solid #4a5568; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            text-align: left;
+            transition: 0.3s; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
         }
-        .nav-container.hidden { display: none; } /* Untuk toggle menu */
-
-        .nav-btn { padding: 12px 18px; font-weight: bold; color: #e2e8f0; background: rgba(26, 32, 44, 0.9); border: 1px solid #4a5568; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
         .nav-btn.active { color: #121212; background: #d4af37; border-color: #d4af37; }
+        .nav-btn:hover:not(.active) { background: #2d3748; border-color: #d4af37; }
 
-        .container { max-width: 800px; margin: 0 auto; padding: 0 16px; }
+        /* Efek Gelap Background saat Sidebar kebuka */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            backdrop-filter: blur(2px);
+        }
+        .sidebar-overlay.active { display: block; }
+
+        /* Komponen Konten */
+        .container { max-width: 800px; margin: 30px auto 0 auto; padding: 0 16px; }
         .content-section { display: none; animation: fadeIn 0.5s ease; }
         .content-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -94,7 +136,7 @@
         .ai-status { color: #ed64a6; font-style: italic; margin-bottom: 10px; font-size: 0.9rem; }
         .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; }
 
-        /* FITUR BARU: KOTAK GELEMBUNG BALASAN AI (BUBBLE BOX) */
+        /* GELEMBUNG BALASAN AI (BUBBLE BOX) */
         .ai-response-box {
             display: none;
             position: relative;
@@ -107,7 +149,6 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        /* Segitiga Gelembung Balasan AI */
         .ai-response-box::after {
             content: '';
             position: absolute;
@@ -121,7 +162,7 @@
         }
         .ai-response-title {
             font-weight: bold;
-            color: #c084fc;
+            color: #9333ea;
             margin-bottom: 5px;
             font-size: 0.85rem;
             text-transform: uppercase;
@@ -180,20 +221,22 @@
 </head>
 <body>
 
+    <div class="sidebar-overlay" id="overlay-layar" onclick="tutupMenuSidebar()"></div>
+
     <div class="hero">
-        <div class="menu-toggle" onclick="toggleMenuNavigasi()">☰</div>
+        <div class="menu-toggle" onclick="bukaMenuSidebar()">☰</div>
         
         <h1>GEREJA KATOLIK STASI KRISTUS RAJA</h1>
         <p>Keuskupan Agung - Rumah Allah Tempat Umat Bersekutu</p>
     </div>
 
-    <div class="nav-container" id="menu-nav">
-        <button class="nav-btn active" onclick="bukaTab('minggu-ini')">(1) Minggu Ini</button>
-        <button class="nav-btn" onclick="bukaTab('tentang-gereja')">(2) Tentang Gereja</button>
-        <button class="nav-btn" onclick="bukaTab('persembahan')">(3) Persembahan</button>
-        <button class="nav-btn" onclick="bukaTab('bia')">(4) BIA</button>
-        <button class="nav-btn" onclick="bukaTab('omk')">(5) OMK</button>
-        <button class="nav-btn" onclick="bukaTab('kritik-saran')">(6) Kritik & Saran</button>
+    <div class="nav-sidebar" id="sidebar-menu">
+        <button class="nav-btn active" onclick="pilihMenu('minggu-ini')">(1) Minggu Ini</button>
+        <button class="nav-btn" onclick="pilihMenu('tentang-gereja')">(2) Tentang Gereja</button>
+        <button class="nav-btn" onclick="pilihMenu('persembahan')">(3) Persembahan</button>
+        <button class="nav-btn" onclick="pilihMenu('bia')">(4) BIA</button>
+        <button class="nav-btn" onclick="pilihMenu('omk')">(5) OMK</button>
+        <button class="nav-btn" onclick="pilihMenu('kritik-saran')">(6) Kritik & Saran</button>
     </div>
 
     <div class="container">
@@ -235,7 +278,7 @@
                 <h2>Profil Stasi Kristus Raja</h2>
                 <p><strong>Alamat:</strong> Area Pelayanan Wilayah/Stasi Kristus Raja.</p>
                 <br>
-                <p><strong>Sejarah & Tanggal Peresmian:</strong> Stasi Kristus Raja dibangun atas dasar semangat swadaya umat Katolik setempat yang merindukan pusat peribadatan dan perayaan Sakramen Ekaristi yang lebih dekat. Diresmikan secara agung oleh Uskup Diosesan pada tanggal pesta nama pelindung paroki/stasi Kristus Raja Semesta Alam, menjadikannya pusat persekutuan iman, kegiatan sosial kemasyarakatan, serta katekese iman anak (BIA) dan pendampingan orang muda (OMK).</p>
+                <p><strong>Sejarah & Tanggal Peresmian:</strong> Stasi Kristus Raja dibangun atas dasar semangat swadaya umat Katolik setempat yang merindukan pusat peribadatan dan perayaan Sakramen Ekaristi yang lebih dekat. Diresmikan secara agung oleh Uskup Diosesan pada tanggal pesta nama pelindung paroki/stasi Kristus Raja Semesta Alam.</p>
             </div>
         </div>
 
@@ -319,29 +362,31 @@
 
     <script>
         let counterKritik = 0;
-        window.lirikLagu = {
-            pembuka: "Lirik Cadangan: Masuk rumah-Nya dengan bersuka ria...",
-            persiapan: "Lirik Cadangan: Terpujilah Engkau ya Tuhan...",
-            komuni: "Lirik Cadangan: Dekat pada-Mu Tuhan jiwaku tenang...",
-            penutup: "Lirik Cadangan: Utusan Kristus pergilah kamu diutus..."
-        };
 
-        // Fungsi Baru untuk memunculkan/menyembunyikan Menu Navigasi (Hamburger)
-        function toggleMenuNavigasi() {
-            const nav = document.getElementById('menu-nav');
-            if (nav.classList.contains('hidden')) {
-                nav.classList.remove('hidden');
-            } else {
-                nav.classList.add('hidden');
-            }
+        // Fungsi Membuka Sidebar Menu Pinggir
+        function bukaMenuSidebar() {
+            document.getElementById('sidebar-menu').classList.add('active');
+            document.getElementById('overlay-layar').classList.add('active');
         }
 
-        function bukaTab(idTab) {
+        // Fungsi Menutup Sidebar Menu Pinggir
+        function tutupMenuSidebar() {
+            document.getElementById('sidebar-menu').classList.remove('active');
+            document.getElementById('overlay-layar').classList.remove('active');
+        }
+
+        // Fungsi Ketika Klik Menu di Sidebar (Pindah Tab Sekaligus Tutup Sidebar)
+        function pilihMenu(idTab) {
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
             const targetSection = document.getElementById(idTab);
             if(targetSection) targetSection.classList.add('active');
+            
             event.currentTarget.classList.add('active');
+            
+            // Otomatis tutup laci menunya setelah dipilih
+            tutupMenuSidebar();
         }
 
         function tampilLirik(jenis) {
@@ -362,7 +407,6 @@
             teksTx.innerText = `TERIMA KASIH (Kantong ${nomor} Berhasil Dipilih) Berkah Dalem.`;
         }
 
-        // FUNGSI BARU: Simulasi Balasan AI Otomatis dalam Gelembung Chat Putih
         function prosesKritikAI() {
             const inputTeks = document.getElementById('kritik-input').value.trim();
             if(!inputTeks) {
@@ -376,17 +420,15 @@
 
             counterKritik++;
             
-            // Logika Generator Balasan AI Otomatis
             const bubbleBox = document.getElementById('ai-bubble-box');
             const replyText = document.getElementById('ai-reply-text');
             
             const daftarBalasanAI = [
-                `Terima kasih atas sarannya mengenai "${inputTeks}". Saran ini telah disimpan di database gereja-825c4 dan akan segera ditinjau oleh Dewan Stasi untuk peningkatan pelayanan umat. Berkah Dalem!`,
+                `Terima kasih atas sarannya mengenai "${inputTeks}". Saran ini telah disimpan di database gereja-825c4 dan akan segera ditinjau oleh Dewan Stasi demi peningkatan pelayanan umat. Berkah Dalem!`,
                 `Saran kedua Anda telah berhasil diverifikasi oleh sistem AI Gereja. Kami sangat mengapresiasi kepedulian Anda terhadap perkembangan Stasi Kristus Raja.`,
                 `Saran ketiga diterima. Kapasitas penampungan kritik AI sekarang telah mencapai batas maksimum. Terima kasih telah berpartisipasi aktif.`
             ];
 
-            // Tampilkan kotak gelembung putih dan isi teksnya sesuai jumlah klik
             bubbleBox.style.display = "block";
             if(counterKritik <= 3) {
                 replyText.innerText = daftarBalasanAI[counterKritik - 1];
