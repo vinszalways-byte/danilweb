@@ -3,64 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Informasi Jemaat Gereja</title>
+    <title>Gereja Katolik Stasi Kristus Raja</title>
     <style>
-        /* --- Desain Tema Gereja (Bersih & Elegan) --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { background: #f1f5f9; color: #1e293b; min-height: 100vh; padding-bottom: 60px; }
+        /* --- Tema Seni Liturgi Katolik (Gaya Elegan & Sakral) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Georgia, serif; }
+        body { background: #121212; color: #e2e8f0; min-height: 100vh; padding-bottom: 60px; }
         
+        /* 1. Header Hero dengan Background Gereja */
         .hero {
-            background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1477672680933-0287a151330e?q=80&w=1200');
-            background-size: cover; background-position: center; height: 25vh;
+            background-image: linear-gradient(rgba(18, 18, 18, 0.85), #121212), url('https://images.unsplash.com/photo-1548625361-155defe219f2?q=80&w=1200');
+            background-size: cover; background-position: center; height: 35vh;
             display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-            color: white;
+            border-bottom: 3px solid #d4af37;
         }
-        .hero h1 { font-size: 2.2rem; color: #fef08a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero h1 { font-size: 2.2rem; color: #d4af37; font-family: Georgia, serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); padding: 0 10px; }
+        .hero p { color: #a0aec0; margin-top: 5px; font-style: italic; }
 
-        /* --- Navigasi Menu --- */
-        .nav-container { display: flex; justify-content: center; gap: 10px; margin: -20px auto 30px auto; background: white; padding: 8px; border-radius: 50px; width: max-content; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-        .nav-btn { padding: 10px 25px; font-weight: 600; color: #64748b; background: transparent; border: none; border-radius: 30px; cursor: pointer; transition: 0.3s; }
-        .nav-btn.active { color: white; background: #1e3a8a; }
+        /* 2. Menu Navigasi Ragam Ragam */
+        .nav-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -25px auto 30px auto; max-width: 95%; }
+        .nav-btn { padding: 12px 18px; font-weight: bold; color: #e2e8f0; background: #1a202c; border: 1px solid #4a5568; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .nav-btn.active { color: #121212; background: #d4af37; border-color: #d4af37; }
 
-        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-        .content-section { display: none; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 16px; }
+        .content-section { display: none; animation: fadeIn 0.5s ease; }
         .content-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* --- Komponen Kartu --- */
-        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .card h2 { color: #1e3a8a; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
-        
-        .btn-gold { display: inline-block; background: #eab308; color: #1e293b; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
-        .btn-gold:hover { background: #ca8a04; }
+        /* Komponen Umum */
+        .card { background: #1a202c; padding: 20px; border-radius: 12px; border-left: 4px solid #d4af37; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        h2 { color: #d4af37; margin-bottom: 15px; border-bottom: 1px solid #4a5568; padding-bottom: 5px; }
+        .btn-gold { background: #d4af37; color: #121212; padding: 10px 15px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 5px; transition: 0.2s; }
+        .btn-gold:hover { background: #f3cf65; }
 
-        /* --- Tampilan List Jemaat --- */
-        .jemaat-item { background: white; padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 5px solid #1e3a8a; }
-        .jemaat-img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0; }
-        .jemaat-details h3 { color: #1e3a8a; font-size: 1.15rem; }
-        .jemaat-details p { color: #64748b; font-size: 0.9rem; }
+        /* --- Fitur (1) Minggu Ini --- */
+        .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 15px; }
+        .pop-text-box { background: #11141d; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px dashed #d4af37; display: none; white-space: pre-line; }
+        .tata-perayaan { background: #2d3748; padding: 15px; border-radius: 8px; margin-top: 15px; }
+        .doa-item { margin-bottom: 12px; padding-left: 10px; border-left: 2px solid #a0aec0; }
 
-        /* --- Formulir --- */
-        .form-group { margin-bottom: 15px; text-align: left; }
-        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #475569; }
-        .form-control { width: 100%; padding: 11px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b; outline: none; font-size: 1rem; }
-        .form-control:focus { border-color: #1e3a8a; background: white; }
+        /* --- Fitur (3) Persembahan Interaktif --- */
+        .kantong-area { display: flex; justify-content: center; gap: 40px; margin: 30px 0; }
+        .kantong-box { text-align: center; cursor: pointer; transition: 0.3s; }
+        .kantong-box:hover { transform: scale(1.1); }
+        .kantong-icon { font-size: 4rem; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+        .qris-display { display: none; margin-top: 20px; text-align: center; }
+        .qris-img { max-width: 250px; border: 5px solid white; border-radius: 10px; }
+        .terima-kasih-text { display: none; color: #48bb78; font-size: 1.5rem; font-weight: bold; margin-top: 15px; text-align: center; animation: pop 0.4s ease; }
+        @keyframes pop { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
 
-        /* --- Tabel Jadwal --- */
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-        th { background: #f8fafc; color: #1e3a8a; }
+        /* --- Fitur (4 & 5) Galeri Foto --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
+        .gallery-card { background: #2d3748; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .gallery-img { width: 100%; height: 150px; object-fit: cover; background: #4a5568; }
+        .gallery-info { padding: 12px; }
+        .gallery-date { font-size: 0.8rem; color: #cbd5e0; font-style: italic; }
 
-        /* --- Loading Animasi --- */
-        .loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 200; justify-content: center; align-items: center; flex-direction: column; }
-        .spinner { width: 40px; height: 40px; border: 4px solid #cbd5e1; border-top: 4px solid #1e3a8a; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* --- Fitur (6) Kritik & Saran --- */
+        .form-control { width: 100%; padding: 12px; background: #11141d; border: 1px solid #4a5568; border-radius: 8px; color: white; outline: none; margin-bottom: 12px; resize: vertical; }
+        .ai-status { color: #ed64a6; font-style: italic; margin-bottom: 10px; font-size: 0.9rem; }
+        .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; }
     </style>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        // Memakai Konfigurasi Proyek 'gereja-825c4' milikmu
+        // SEKARANG MENGGUNAKAN ID PROYEK GEREJA BARUMU ('gereja-825c4')
         const firebaseConfig = {
             apiKey: "AIzaSyD7nh_7pnFBa7ZBIKJ_j8gePk9a1tSc0-o",
             authDomain: "gereja-825c4.firebaseapp.com",
@@ -68,126 +76,226 @@
             projectId: "gereja-825c4",
             storageBucket: "gereja-825c4.firebasestorage.app",
             messagingSenderId: "435389650745",
-            appId: "1:435389650745:web:13352f2f35985055263ae8"
+            appId: "1:435389650745:web:13352f2f35985055263ae8",
+            measurementId: "G-S4L21SB4HN"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-        const jemaatRef = ref(db, "data_jemaat");
 
-        // Fungsi kirim data jemaat baru ke database
-        window.simpanJemaatKeFirebase = function(nama, wilayah, fotoBase64) {
-            push(jemaatRef, { nama: nama, wilayah: wilayah, foto: fotoBase64, tglDaftar: Date.now() });
+        // Referensi Jalur Database Misa Minggu Ini
+        const misaRef = ref(db, "misa_minggu_ini");
+
+        // MEMUAT DATA MISA SECARA OTOMATIS
+        onValue(misaRef, (snapshot) => {
+            const data = snapshot.val();
+            if(data) {
+                window.lirikLagu = {
+                    pembuka: data.lagu_pembuka || "Lirik Lagu Pembuka Belum Diatur.",
+                    persiapan: data.lagu_persiapan || "Lirik Lagu Persiapan Persembahan Belum Diatur.",
+                    komuni: data.lagu_komuni || "Lirik Lagu Komuni Belum Diatur.",
+                    penutup: data.lagu_penutup || "Lirik Lagu Penutup Belum Diatur.",
+                    mazmur: data.teks_mazmur || "Teks Tanggapan Mazmur Belum Diatur.",
+                    alleluya: data.teks_alleluya || "Teks Bait Pengantar Injil / Alleluya Belum Diatur.",
+                    bacaan1: `[BACAAN I]\n${data.bacaan_satu || 'Teks Belum Diatur'}\n\n[MAKNA BACAAN I]\n${data.makna_bacaan_satu || 'Makna Belum Diatur'}`,
+                    bacaan2: `[BACAAN II]\n${data.bacaan_dua || 'Teks Belum Diatur'}\n\n[MAKNA BACAAN II]\n${data.makna_bacaan_dua || 'Makna Belum Diatur'}`
+                };
+                document.getElementById('btn-pembuka').innerText = `Pembuka (No: ${data.no_pembuka || '-'})`;
+                document.getElementById('btn-persiapan').innerText = `Persiapan (No: ${data.no_persiapan || '-'})`;
+                document.getElementById('btn-komuni').innerText = `Komuni (No: ${data.no_komuni || '-'})`;
+                document.getElementById('btn-penutup').innerText = `Penutup (No: ${data.no_penutup || '-'})`;
+            }
+        });
+
+        // Menerima Kiriman Kritik & Saran Ke Firebase Proyek Gereja
+        window.kirimKritikFirebase = function(teksKritik) {
+            const kritikRef = ref(db, "kritik_saran");
+            push(kritikRef, { isi: teksKritik, waktu: Date.now() });
         };
 
-        // Otomatis load jemaat dari database dan tampilkan di tab Data Jemaat
-        const wadahJemaat = document.getElementById("jemaat-container");
-        onChildAdded(jemaatRef, (data) => {
-            const jemaat = data.val();
-            const cetakHTML = `
-                <div class="jemaat-item">
-                    <img src="${jemaat.foto}" class="jemaat-img">
-                    <div class="jemaat-details">
-                        <h3>${jemaat.nama}</h3>
-                        <p>Wilayah/Sektor Pelayanan: <strong>${jemaat.wilayah}</strong></p>
-                    </div>
-                </div>`;
-            wadahJemaat.insertAdjacentHTML('beforeend', cetakHTML);
-        });
+        // Inisialisasi Data Awal Proyek Baru (Panggil lewat console browser jika data kosong)
+        window.inisialisasiDataMisaAwal = function() {
+            set(misaRef, {
+                no_pembuka: "320",
+                lagu_pembuka: "Lirik Lagu Pembuka: Masuk Rumah-Nya dengan bersuka ria...",
+                no_persiapan: "380",
+                lagu_persiapan: "Lirik Lagu Persiapan: Terujilah Engkau Tuhan Allah semesta alam...",
+                no_komuni: "422",
+                lagu_komuni: "Lirik Lagu Komuni: Yesusku Jiwaku merindukan Tubuh Kudus-Mu...",
+                no_penutup: "345",
+                lagu_penutup: "Lirik Lagu Penutup: Utusan Kristus pergilah kamu diutus...",
+                teks_mazmur: "Mazmur Tanggapan:\nTuhan adalah gembalaku, aku takkan kekurangan...",
+                teks_alleluya: "Alleluya, Bait Pengantar Injil:\nDomba-domba-Ku mendengarkan suara-Ku, Sabda Tuhan...",
+                bacaan_satu: "Pembacaan dari Kitab Kejadian...",
+                makna_bacaan_satu: "Makna: Mengajarkan kesetiaan mutlak Allah kepada janji-Nya.",
+                bacaan_dua: "Pembacaan dari Surat Rasul Paulus...",
+                makna_bacaan_dua: "Makna: Hidup dalam kasih karunia roh Kudus."
+            });
+        };
     </script>
 </head>
 <body>
 
-    <div class="loading-overlay" id="loading-layer">
-        <div class="spinner"></div>
-        <h3>Memproses & Menyimpan Data...</h3>
-    </div>
-
     <div class="hero">
-        <h1>Sistem Informasi & Data Jemaat</h1>
-        <p>Gereja Persekutuan Kudus</p>
+        <h1>GEREJA KATOLIK STASI KRISTUS RAJA</h1>
+        <p>Keuskupan Agung - Rumah Allah Tempat Umat Bersekutu</p>
     </div>
 
     <div class="nav-container">
-        <button class="nav-btn active" onclick="bukaTab('beranda')">Beranda</button>
-        <button class="nav-btn" onclick="bukaTab('data-jemaat')">Data Jemaat</button>
-        <button class="nav-btn" onclick="bukaTab('daftar-baru')">Pendaftaran Jemaat</button>
+        <button class="nav-btn active" onclick="bukaTab('minggu-ini')">(1) Minggu Ini</button>
+        <button class="nav-btn" onclick="bukaTab('tentang-gereja')">(2) Tentang Gereja</button>
+        <button class="nav-btn" onclick="bukaTab('persembahan')">(3) Persembahan</button>
+        <button class="nav-btn" onclick="bukaTab('bia')">(4) BIA</button>
+        <button class="nav-btn" onclick="bukaTab('omk')">(5) OMK</button>
+        <button class="nav-btn" onclick="bukaTab('kritik-saran')">(6) Kritik & Saran</button>
     </div>
 
     <div class="container">
-        <div class="content-section active" id="beranda">
-            <div class="card">
-                <h2>Jadwal Ibadah / Misa Pekan Ini</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Sesi Ibadah</th>
-                            <th>Hari & Waktu</th>
-                            <th>Keterangan</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Ibadah Umum 1</strong></td>
-                            <td>Minggu, 06:00 WIB</td>
-                            <td>Tatap Muka / Live Streaming</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Ibadah Umum 2</strong></td>
-                            <td>Minggu, 09:00 WIB</td>
-                            <td>Tatap Muka & Perjamuan Kudus</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Ibadah Pemuda (Youth)</strong></td>
-                            <td>Sabtu, 17:00 WIB</td>
-                            <td>Gedung Serbaguna</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
 
+        <div class="content-section active" id="minggu-ini">
             <div class="card">
-                <h2>Warta & Pengumuman</h2>
-                <p style="line-height: 1.6; color: #475569;">
-                    Diberitahukan kepada seluruh jemaat bahwa latihan paduan suara untuk persiapan hari raya akan dilaksanakan setiap hari Kamis pukul 19:00 WIB di ruang konsistori. Harap seluruh anggota mengambil bagian.
-                </p>
-            </div>
-        </div>
-
-        <div class="content-section" id="data-jemaat">
-            <div class="card">
-                <h2>Daftar Jemaat Terregistrasi</h2>
-                <p style="color: #64748b; margin-bottom: 15px; font-size: 0.9rem;">Data di bawah ini tersimpan secara permanen di Cloud Firebase.</p>
-                <div id="jemaat-container">
-                    </div>
-            </div>
-        </div>
-
-        <div class="content-section" id="daftar-baru">
-            <div class="card">
-                <h2>Formulir Registrasi Jemaat</h2>
-                <p style="color: #64748b; margin-bottom: 20px;">Silakan isi formulir di bawah ini dengan data yang valid untuk keperluan sensus jemaat.</p>
+                <h2>Daftar Lagu Misa Hari Ini</h2>
+                <p style="font-size:0.9rem; color:#a0aec0; margin-bottom:12px;">*Klik tombol untuk membuka lirik lagu secara instan</p>
+                <div class="grid-buttons">
+                    <button class="btn-gold" id="btn-pembuka" onclick="tampilLirik('pembuka')">Pembuka</button>
+                    <button class="btn-gold" id="btn-persiapan" onclick="tampilLirik('persiapan')">Persiapan</button>
+                    <button class="btn-gold" id="btn-komuni" onclick="tampilLirik('komuni')">Komuni</button>
+                    <button class="btn-gold" id="btn-penutup" onclick="tampilLirik('penutup')">Penutup</button>
+                </div>
                 
-                <form id="gerejaForm" onsubmit="handleDaftarGereja(event)">
-                    <div class="form-group">
-                        <label>Nama Lengkap Jemaat</label>
-                        <input type="text" id="jemaat-name" class="form-control" placeholder="Contoh: Yohanes Pembaptis" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Wilayah / Sektor Pelayanan</label>
-                        <input type="text" id="jemaat-region" class="form-control" placeholder="Contoh: Wilayah Yerusalem / Sektor 3" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Foto Kartu Identitas / Foto Profil</label>
-                        <input type="file" id="jemaat-photo" class="form-control" accept="image/*" required>
-                    </div>
-                    <button type="submit" class="btn-gold" style="width: 100%; margin-top: 10px;">Kirim Data Pendaftaran</button>
-                </form>
+                <div class="grid-buttons">
+                    <button class="btn-gold" style="background:#e53e3e; color:white;" onclick="tampilLirik('mazmur')">📜 Mazmur</button>
+                    <button class="btn-gold" style="background:#b7791f; color:white;" onclick="tampilLirik('alleluya')">✨ Alleluya</button>
+                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan1')">📖 Bacaan 1 + Makna</button>
+                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan2')">📖 Bacaan 2 + Makna</button>
+                </div>
+
+                <div class="pop-text-box" id="display-lirik-box"></div>
+            </div>
+
+            <div class="card">
+                <h2>Tata Perayaan Ekaristi (TPE) & Doa Misa</h2>
+                <div class="tata-perayaan">
+                    <div class="doa-item"><strong>1. Ritus Pembuka:</strong> Tanda Salib, Tobat, Tuhan Kasihanilah Kami, Madah Kemuliaan, Doa Kolekta.</div>
+                    <div class="doa-item"><strong>2. Liturgi Sabda:</strong> Bacaan I, Mazmur Tanggapan, Bacaan II, Bait Pengantar Injil, Injil Mulia, Homili, Syahadat Aku Percaya, Doa Umat.</div>
+                    <div class="doa-item"><strong>3. Liturgi Ekaristi:</strong> Doa Persiapan Persembahan, Prefasi, Kudus Kudus, Doa Syukur Agung (DSA), Doa Bapa Kami, Doa Damai, Pemecahan Roti (Anak Domba Allah), Penerimaan Sakramen Komuni Kudus.</div>
+                    <div class="doa-item"><strong>4. Ritus Penutup:</strong> Doa Pasca-Komuni, Berkat Pengutusan Kudus, Amanat Pengutusan.</div>
+                </div>
             </div>
         </div>
+
+        <div class="content-section" id="tentang-gereja">
+            <div class="card">
+                <h2>Profil Stasi Kristus Raja</h2>
+                <p><strong>Alamat:</strong> Area Pelayanan Wilayah/Stasi Kristus Raja (Silakan sesuaikan detail jalan daerah stasi Anda via Firebase/HTML).</p>
+                <br>
+                <p><strong>Sejarah & Tanggal Peresmian:</strong> Stasi Kristus Raja dibangun atas dasar semangat swadaya umat Katolik setempat yang merindukan pusat peribadatan dan perayaan Sakramen Ekaristi yang lebih dekat. Diresmikan secara agung oleh Uskup Diosesan pada tanggal pesta nama pelindung paroki/stasi Kristus Raja Semesta Alam, menjadikannya pusat persekutuan iman, kegiatan sosial kemasyarakatan, serta katekese iman anak (BIA) dan pendampingan orang muda (OMK).</p>
+                <br>
+                <p>Stasi ini berada di bawah naungan Paroki Induk, melayani ratusan kepala keluarga (KK) yang terbagi dalam beberapa lingkungan basis di sekitar wilayah pelayanan stasi.</p>
+            </div>
+        </div>
+
+        <div class="content-section" id="persembahan">
+            <div class="card">
+                <h2>Kotak Persembahan Digital Umat</h2>
+                <p>Silakan klik pada salah satu kantong kolekte interaktif di bawah ini untuk mengumpulkan persembahan/dana kasih Anda:</p>
+                
+                <div class="kantong-area">
+                    <div class="kantong-box" onclick="sentuhKantong(1)">
+                        <span class="kantong-icon">🦘</span>
+                        <strong>Kantong I (Misa)</strong>
+                    </div>
+                    <div class="kantong-box" onclick="sentuhKantong(2)">
+                        <span class="kantong-icon">🛍️</span>
+                        <strong>Kantong II (Pembangunan)</strong>
+                    </div>
+                </div>
+
+                <div class="terima-kasih-text" id="tx-terimakasih">TERIMA KASIH ;)</div>
+
+                <div class="qris-display" id="qris-box">
+                    <p style="margin-bottom:10px; font-weight:bold; color:#f6e05e;">Scan QRIS Resmi Stasi Kristus Raja:</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=GerejaKristusRajaPersembahan" class="qris-img" alt="QRIS Persembahan">
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="bia">
+            <div class="card">
+                <h2>Galeri & Kegiatan BIA</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1484662020986-75935d2ebc66?q=80&w=400" class="gallery-img">
+                        <div class="gallery-info">
+                            <h4>Mewarnai Gambar Santo-Santa</h4>
+                            <p class="gallery-date">Tanggal: 10 Mei 2026</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=400" class="gallery-img">
+                        <div class="gallery-info">
+                            <h4>Belajar Doa Bapa Kami & Rosario</h4>
+                            <p class="gallery-date">Tanggal: 17 Mei 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="omk">
+            <div class="card">
+                <h2>Galeri & Kegiatan OMK</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=400" class="gallery-img">
+                        <div class="gallery-info">
+                            <h4>Latihan Koor Akbar Stasi</h4>
+                            <p class="gallery-date">Tanggal: 12 Mei 2026</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="https://images.unsplash.com/photo-1461280360983-bd93eaa50516?q=80&w=400" class="gallery-img">
+                        <div class="gallery-info">
+                            <h4>Bakti Sosial Lingkungan Stasi</h4>
+                            <p class="gallery-date">Tanggal: 15 Mei 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="kritik-saran">
+            <div class="card">
+                <h2>Kotak Suara Umat Bersama AI</h2>
+                <p style="margin-bottom:12px; font-size:0.9rem; color:#cbd5e0;">Sampaikan saran demi kemajuan pelayanan administrasi & liturgi Stasi kita.</p>
+                
+                <div class="ai-status" id="ai-info">Sistem AI Siap Menampung Kritik (Kapasitas: 0/3)</div>
+                
+                <textarea id="kritik-input" class="form-control" rows="4" placeholder="Ketik saran atau kritik Anda di sini..."></textarea>
+                <button class="btn-gold" style="width:100%; margin:0;" onclick="prosesKritikAI()">Kirim Saran</button>
+                
+                <a href="https://wa.me/6285168120065" target="_blank" class="btn-wa" id="btn-wa-hubungi">
+                    🚨 AI Penuh! Klik Hubungi Kontak Person (0851-6812-0065)
+                </a>
+            </div>
+        </div>
+
     </div>
 
     <script>
+        let counterKritik = 0;
+        // Data cadangan lokal jika data Firebase kosong atau delay
+        window.lirikLagu = {
+            pembuka: "Lirik Cadangan: Masuk rumah-Nya dengan bersuka ria...",
+            persiapan: "Lirik Cadangan: Terpujilah Engkau ya Tuhan...",
+            komuni: "Lirik Cadangan: Dekat pada-Mu Tuhan jiwaku tenang...",
+            penutup: "Lirik Cadangan: Utusan Kristus pergilah kamu diutus...",
+            mazmur: "Tanggapan Mazmur belum terupdate.",
+            alleluya: "Bait Pengantar Injil belum terupdate.",
+            bacaan1: "Teks Bacaan I belum terupdate.",
+            bacaan2: "Teks Bacaan II belum terupdate."
+        };
+
         function bukaTab(idTab) {
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -196,32 +304,47 @@
             event.currentTarget.classList.add('active');
         }
 
-        function handleDaftarGereja(e) {
-            e.preventDefault();
-            const name = document.getElementById('jemaat-name').value.trim();
-            const region = document.getElementById('jemaat-region').value.trim();
-            const photoFile = document.getElementById('jemaat-photo').files[0];
+        function tampilLirik(jenis) {
+            const wadahBox = document.getElementById('display-lirik-box');
+            wadahBox.style.display = "block";
+            if(window.lirikLagu && window.lirikLagu[jenis]) {
+                wadahBox.innerText = window.lirikLagu[jenis];
+            } else {
+                wadahBox.innerText = "Teks belum siap.";
+            }
+            wadahBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
 
-            document.getElementById('loading-layer').style.display = 'flex';
+        function sentuhKantong(nomor) {
+            document.getElementById('qris-box').style.display = 'block';
+            const teksTx = document.getElementById('tx-terimakasih');
+            teksTx.style.display = 'block';
+            teksTx.innerText = `TERIMA KASIH (Kantong ${nomor} Dipilih) 😊`;
+            setTimeout(() => { teksTx.style.color = '#48bb78'; }, 300);
+        }
 
-            const reader = new FileReader();
-            reader.onload = function(uploadEvent) {
-                // Panggil fungsi Firebase global
-                window.simpanJemaatKeFirebase(name, region, uploadEvent.target.result);
-                
-                document.getElementById('gerejaForm').reset();
-                document.getElementById('loading-layer').style.display = 'none';
-                
-                alert("Data jemaat berhasil diverifikasi dan disimpan!");
-                bukaTab('data-jemaat');
-                
-                // Setel tombol navigasi ke tab kedua secara visual
-                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.nav-btn')[1].classList.add('active');
-            };
+        function prosesKritikAI() {
+            const inputTeks = document.getElementById('kritik-input').value.trim();
+            if(!inputTeks) {
+                alert("Kotak saran tidak boleh kosong!");
+                return;
+            }
 
-            if(photoFile) {
-                reader.readAsDataURL(photoFile);
+            // Kirim data langsung ke database cloud Firebase 'gereja-825c4'
+            if(typeof window.kirimKritikFirebase === 'function') {
+                window.kirimKritikFirebase(inputTeks);
+            }
+
+            counterKritik++;
+            document.getElementById('kritik-input').value = "";
+            alert("Saran Anda sukses dikirim ke sistem paroki/stasi!");
+
+            if(counterKritik >= 3) {
+                document.getElementById('ai-info').innerText = "Sistem AI Penuh! (Kapasitas: 3/3)";
+                document.getElementById('ai-info').style.color = "#f56565";
+                document.getElementById('btn-wa-hubungi').style.display = "block";
+            } else {
+                document.getElementById('ai-info').innerText = `Sistem AI Siap Menampung Kritik (Kapasitas: ${counterKritik}/3)`;
             }
         }
     </script>
