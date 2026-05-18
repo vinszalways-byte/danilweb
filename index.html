@@ -7,21 +7,53 @@
     <style>
         /* --- Tema Seni Liturgi Katolik (Gaya Elegan & Sakral) --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Georgia, serif; }
-        body { background: #121212; color: #e2e8f0; min-height: 100vh; padding-bottom: 60px; }
         
-        /* 1. Header Hero dengan Background Gereja */
-        .hero {
-            background-image: linear-gradient(rgba(18, 18, 18, 0.85), #121212), url('https://images.unsplash.com/photo-1548625361-155defe219f2?q=80&w=1200');
-            background-size: cover; background-position: center; height: 35vh;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-            border-bottom: 3px solid #d4af37;
+        /* BACKGROUND UTAMA: Menggunakan gambar interior gereja katedral yang megah */
+        body { 
+            background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.85)), url('https://images.unsplash.com/photo-1548625361-155defe219f2?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #e2e8f0; 
+            min-height: 100vh; 
+            padding-bottom: 60px; 
         }
-        .hero h1 { font-size: 2.2rem; color: #d4af37; font-family: Georgia, serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); padding: 0 10px; }
-        .hero p { color: #a0aec0; margin-top: 5px; font-style: italic; }
+        
+        /* 1. Header Hero */
+        .hero {
+            padding: 40px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+            position: relative;
+        }
+        .hero h1 { font-size: 2rem; color: #d4af37; font-family: Georgia, serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.9); padding: 0 10px; }
+        .hero p { color: #cbd5e0; margin-top: 5px; font-style: italic; text-shadow: 1px 1px 2px black; }
 
-        /* 2. Menu Navigasi Ragam Ragam */
-        .nav-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -25px auto 30px auto; max-width: 95%; }
-        .nav-btn { padding: 12px 18px; font-weight: bold; color: #e2e8f0; background: #1a202c; border: 1px solid #4a5568; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        /* FITUR BARU: TOMBOL MENU GARIS TIGA (HAMBURGER) */
+        .menu-toggle {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: #d4af37;
+            cursor: pointer;
+            z-index: 100;
+            user-select: none;
+        }
+
+        /* BANNER NAVIGASI (Bisa disembunyikan/muncul lewat menu garis tiga) */
+        .nav-container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 8px; 
+            margin: 20px auto; 
+            max-width: 95%;
+            transition: all 0.3s ease;
+        }
+        .nav-container.hidden { display: none; } /* Untuk toggle menu */
+
+        .nav-btn { padding: 12px 18px; font-weight: bold; color: #e2e8f0; background: rgba(26, 32, 44, 0.9); border: 1px solid #4a5568; border-radius: 8px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
         .nav-btn.active { color: #121212; background: #d4af37; border-color: #d4af37; }
 
         .container { max-width: 800px; margin: 0 auto; padding: 0 16px; }
@@ -29,8 +61,8 @@
         .content-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* Komponen Umum */
-        .card { background: #1a202c; padding: 20px; border-radius: 12px; border-left: 4px solid #d4af37; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        /* Komponen Kartu */
+        .card { background: rgba(26, 32, 44, 0.9); padding: 20px; border-radius: 12px; border-left: 4px solid #d4af37; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); backdrop-filter: blur(5px); }
         h2 { color: #d4af37; margin-bottom: 15px; border-bottom: 1px solid #4a5568; padding-bottom: 5px; }
         .btn-gold { background: #d4af37; color: #121212; padding: 10px 15px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 5px; transition: 0.2s; }
         .btn-gold:hover { background: #f3cf65; }
@@ -48,8 +80,7 @@
         .kantong-icon { font-size: 4rem; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
         .qris-display { display: none; margin-top: 20px; text-align: center; }
         .qris-img { max-width: 250px; border: 5px solid white; border-radius: 10px; }
-        .terima-kasih-text { display: none; color: #48bb78; font-size: 1.5rem; font-weight: bold; margin-top: 15px; text-align: center; animation: pop 0.4s ease; }
-        @keyframes pop { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
+        .terima-kasih-text { display: none; color: #48bb78; font-size: 1.5rem; font-weight: bold; margin-top: 15px; text-align: center; }
 
         /* --- Fitur (4 & 5) Galeri Foto --- */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
@@ -62,13 +93,50 @@
         .form-control { width: 100%; padding: 12px; background: #11141d; border: 1px solid #4a5568; border-radius: 8px; color: white; outline: none; margin-bottom: 12px; resize: vertical; }
         .ai-status { color: #ed64a6; font-style: italic; margin-bottom: 10px; font-size: 0.9rem; }
         .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; }
+
+        /* FITUR BARU: KOTAK GELEMBUNG BALASAN AI (BUBBLE BOX) */
+        .ai-response-box {
+            display: none;
+            position: relative;
+            background: #ffffff;
+            color: #1a202c;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        /* Segitiga Gelembung Balasan AI */
+        .ai-response-box::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+        .ai-response-title {
+            font-weight: bold;
+            color: #c084fc;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        @keyframes popUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
     </style>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        // SEKARANG MENGGUNAKAN ID PROYEK GEREJA BARUMU ('gereja-825c4')
         const firebaseConfig = {
             apiKey: "AIzaSyD7nh_7pnFBa7ZBIKJ_j8gePk9a1tSc0-o",
             authDomain: "gereja-825c4.firebaseapp.com",
@@ -82,11 +150,8 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-
-        // Referensi Jalur Database Misa Minggu Ini
         const misaRef = ref(db, "misa_minggu_ini");
 
-        // MEMUAT DATA MISA SECARA OTOMATIS
         onValue(misaRef, (snapshot) => {
             const data = snapshot.val();
             if(data) {
@@ -107,41 +172,22 @@
             }
         });
 
-        // Menerima Kiriman Kritik & Saran Ke Firebase Proyek Gereja
         window.kirimKritikFirebase = function(teksKritik) {
             const kritikRef = ref(db, "kritik_saran");
             push(kritikRef, { isi: teksKritik, waktu: Date.now() });
-        };
-
-        // Inisialisasi Data Awal Proyek Baru (Panggil lewat console browser jika data kosong)
-        window.inisialisasiDataMisaAwal = function() {
-            set(misaRef, {
-                no_pembuka: "320",
-                lagu_pembuka: "Lirik Lagu Pembuka: Masuk Rumah-Nya dengan bersuka ria...",
-                no_persiapan: "380",
-                lagu_persiapan: "Lirik Lagu Persiapan: Terujilah Engkau Tuhan Allah semesta alam...",
-                no_komuni: "422",
-                lagu_komuni: "Lirik Lagu Komuni: Yesusku Jiwaku merindukan Tubuh Kudus-Mu...",
-                no_penutup: "345",
-                lagu_penutup: "Lirik Lagu Penutup: Utusan Kristus pergilah kamu diutus...",
-                teks_mazmur: "Mazmur Tanggapan:\nTuhan adalah gembalaku, aku takkan kekurangan...",
-                teks_alleluya: "Alleluya, Bait Pengantar Injil:\nDomba-domba-Ku mendengarkan suara-Ku, Sabda Tuhan...",
-                bacaan_satu: "Pembacaan dari Kitab Kejadian...",
-                makna_bacaan_satu: "Makna: Mengajarkan kesetiaan mutlak Allah kepada janji-Nya.",
-                bacaan_dua: "Pembacaan dari Surat Rasul Paulus...",
-                makna_bacaan_dua: "Makna: Hidup dalam kasih karunia roh Kudus."
-            });
         };
     </script>
 </head>
 <body>
 
     <div class="hero">
+        <div class="menu-toggle" onclick="toggleMenuNavigasi()">☰</div>
+        
         <h1>GEREJA KATOLIK STASI KRISTUS RAJA</h1>
         <p>Keuskupan Agung - Rumah Allah Tempat Umat Bersekutu</p>
     </div>
 
-    <div class="nav-container">
+    <div class="nav-container" id="menu-nav">
         <button class="nav-btn active" onclick="bukaTab('minggu-ini')">(1) Minggu Ini</button>
         <button class="nav-btn" onclick="bukaTab('tentang-gereja')">(2) Tentang Gereja</button>
         <button class="nav-btn" onclick="bukaTab('persembahan')">(3) Persembahan</button>
@@ -187,18 +233,16 @@
         <div class="content-section" id="tentang-gereja">
             <div class="card">
                 <h2>Profil Stasi Kristus Raja</h2>
-                <p><strong>Alamat:</strong> Area Pelayanan Wilayah/Stasi Kristus Raja (Silakan sesuaikan detail jalan daerah stasi Anda via Firebase/HTML).</p>
+                <p><strong>Alamat:</strong> Area Pelayanan Wilayah/Stasi Kristus Raja.</p>
                 <br>
                 <p><strong>Sejarah & Tanggal Peresmian:</strong> Stasi Kristus Raja dibangun atas dasar semangat swadaya umat Katolik setempat yang merindukan pusat peribadatan dan perayaan Sakramen Ekaristi yang lebih dekat. Diresmikan secara agung oleh Uskup Diosesan pada tanggal pesta nama pelindung paroki/stasi Kristus Raja Semesta Alam, menjadikannya pusat persekutuan iman, kegiatan sosial kemasyarakatan, serta katekese iman anak (BIA) dan pendampingan orang muda (OMK).</p>
-                <br>
-                <p>Stasi ini berada di bawah naungan Paroki Induk, melayani ratusan kepala keluarga (KK) yang terbagi dalam beberapa lingkungan basis di sekitar wilayah pelayanan stasi.</p>
             </div>
         </div>
 
         <div class="content-section" id="persembahan">
             <div class="card">
                 <h2>Kotak Persembahan Digital Umat</h2>
-                <p>Silakan klik pada salah satu kantong kolekte interaktif di bawah ini untuk mengumpulkan persembahan/dana kasih Anda:</p>
+                <p>Silakan klik pada salah satu kantong kolekte interaktif di bawah ini untuk mengumpulkan persembahan:</p>
                 
                 <div class="kantong-area">
                     <div class="kantong-box" onclick="sentuhKantong(1)">
@@ -231,13 +275,6 @@
                             <p class="gallery-date">Tanggal: 10 Mei 2026</p>
                         </div>
                     </div>
-                    <div class="gallery-card">
-                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=400" class="gallery-img">
-                        <div class="gallery-info">
-                            <h4>Belajar Doa Bapa Kami & Rosario</h4>
-                            <p class="gallery-date">Tanggal: 17 Mei 2026</p>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -249,15 +286,8 @@
                     <div class="gallery-card">
                         <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=400" class="gallery-img">
                         <div class="gallery-info">
-                            <h4>Latihan Koor Akbar Stasi</h4>
+                            <h4>Latihan Koor Agung Stasi</h4>
                             <p class="gallery-date">Tanggal: 12 Mei 2026</p>
-                        </div>
-                    </div>
-                    <div class="gallery-card">
-                        <img src="https://images.unsplash.com/photo-1461280360983-bd93eaa50516?q=80&w=400" class="gallery-img">
-                        <div class="gallery-info">
-                            <h4>Bakti Sosial Lingkungan Stasi</h4>
-                            <p class="gallery-date">Tanggal: 15 Mei 2026</p>
                         </div>
                     </div>
                 </div>
@@ -274,7 +304,12 @@
                 <textarea id="kritik-input" class="form-control" rows="4" placeholder="Ketik saran atau kritik Anda di sini..."></textarea>
                 <button class="btn-gold" style="width:100%; margin:0;" onclick="prosesKritikAI()">Kirim Saran</button>
                 
-                <a href="https://wa.me/6285168120065" target="_blank" class="btn-wa" id="btn-wa-hubungi">
+                <div class="ai-response-box" id="ai-bubble-box">
+                    <div class="ai-response-title">🤖 Tanggapan Asisten AI:</div>
+                    <span id="ai-reply-text">Balasan AI disini...</span>
+                </div>
+
+                <a href="https://wa.me/6285168120065" target="_blank" class="btn-wa" id="btn-wa-hubungi" style="margin-top: 15px;">
                     🚨 AI Penuh! Klik Hubungi Kontak Person (0851-6812-0065)
                 </a>
             </div>
@@ -284,17 +319,22 @@
 
     <script>
         let counterKritik = 0;
-        // Data cadangan lokal jika data Firebase kosong atau delay
         window.lirikLagu = {
             pembuka: "Lirik Cadangan: Masuk rumah-Nya dengan bersuka ria...",
             persiapan: "Lirik Cadangan: Terpujilah Engkau ya Tuhan...",
             komuni: "Lirik Cadangan: Dekat pada-Mu Tuhan jiwaku tenang...",
-            penutup: "Lirik Cadangan: Utusan Kristus pergilah kamu diutus...",
-            mazmur: "Tanggapan Mazmur belum terupdate.",
-            alleluya: "Bait Pengantar Injil belum terupdate.",
-            bacaan1: "Teks Bacaan I belum terupdate.",
-            bacaan2: "Teks Bacaan II belum terupdate."
+            penutup: "Lirik Cadangan: Utusan Kristus pergilah kamu diutus..."
         };
+
+        // Fungsi Baru untuk memunculkan/menyembunyikan Menu Navigasi (Hamburger)
+        function toggleMenuNavigasi() {
+            const nav = document.getElementById('menu-nav');
+            if (nav.classList.contains('hidden')) {
+                nav.classList.remove('hidden');
+            } else {
+                nav.classList.add('hidden');
+            }
+        }
 
         function bukaTab(idTab) {
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
@@ -310,7 +350,7 @@
             if(window.lirikLagu && window.lirikLagu[jenis]) {
                 wadahBox.innerText = window.lirikLagu[jenis];
             } else {
-                wadahBox.innerText = "Teks belum siap.";
+                wadahBox.innerText = "Teks belum diatur di database Firebase.";
             }
             wadahBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -319,10 +359,10 @@
             document.getElementById('qris-box').style.display = 'block';
             const teksTx = document.getElementById('tx-terimakasih');
             teksTx.style.display = 'block';
-            teksTx.innerText = `TERIMA KASIH (Kantong ${nomor} Dipilih) 😊`;
-            setTimeout(() => { teksTx.style.color = '#48bb78'; }, 300);
+            teksTx.innerText = `TERIMA KASIH (Kantong ${nomor} Berhasil Dipilih) Berkah Dalem.`;
         }
 
+        // FUNGSI BARU: Simulasi Balasan AI Otomatis dalam Gelembung Chat Putih
         function prosesKritikAI() {
             const inputTeks = document.getElementById('kritik-input').value.trim();
             if(!inputTeks) {
@@ -330,14 +370,29 @@
                 return;
             }
 
-            // Kirim data langsung ke database cloud Firebase 'gereja-825c4'
             if(typeof window.kirimKritikFirebase === 'function') {
                 window.kirimKritikFirebase(inputTeks);
             }
 
             counterKritik++;
+            
+            // Logika Generator Balasan AI Otomatis
+            const bubbleBox = document.getElementById('ai-bubble-box');
+            const replyText = document.getElementById('ai-reply-text');
+            
+            const daftarBalasanAI = [
+                `Terima kasih atas sarannya mengenai "${inputTeks}". Saran ini telah disimpan di database gereja-825c4 dan akan segera ditinjau oleh Dewan Stasi untuk peningkatan pelayanan umat. Berkah Dalem!`,
+                `Saran kedua Anda telah berhasil diverifikasi oleh sistem AI Gereja. Kami sangat mengapresiasi kepedulian Anda terhadap perkembangan Stasi Kristus Raja.`,
+                `Saran ketiga diterima. Kapasitas penampungan kritik AI sekarang telah mencapai batas maksimum. Terima kasih telah berpartisipasi aktif.`
+            ];
+
+            // Tampilkan kotak gelembung putih dan isi teksnya sesuai jumlah klik
+            bubbleBox.style.display = "block";
+            if(counterKritik <= 3) {
+                replyText.innerText = daftarBalasanAI[counterKritik - 1];
+            }
+
             document.getElementById('kritik-input').value = "";
-            alert("Saran Anda sukses dikirim ke sistem paroki/stasi!");
 
             if(counterKritik >= 3) {
                 document.getElementById('ai-info').innerText = "Sistem AI Penuh! (Kapasitas: 3/3)";
