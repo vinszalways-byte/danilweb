@@ -44,11 +44,11 @@
         }
         .menu-toggle:hover { color: #f3cf65; }
 
-        /* FITUR BARU: NAVIGASI MENU DI PINGGIR (SIDEBAR) */
+        /* NAVIGASI MENU DI PINGGIR (SIDEBAR) */
         .nav-sidebar {
             position: fixed;
             top: 0;
-            left: -280px; /* Tersembunyi di luar layar sebelah kiri */
+            left: -280px; 
             width: 280px;
             height: 100vh;
             background: rgba(18, 18, 18, 0.98);
@@ -61,10 +61,7 @@
             gap: 12px;
             transition: all 0.4s cubic-bezier(0.05, 0.74, 0.2, 1);
         }
-        /* Ketika sidebar aktif / terbuka */
-        .nav-sidebar.active {
-            left: 0;
-        }
+        .nav-sidebar.active { left: 0; }
 
         /* Tombol Navigasi di dalam Sidebar */
         .nav-btn { 
@@ -79,11 +76,12 @@
             text-align: left;
             transition: 0.3s; 
             box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            position: relative;
         }
         .nav-btn.active { color: #121212; background: #d4af37; border-color: #d4af37; }
         .nav-btn:hover:not(.active) { background: #2d3748; border-color: #d4af37; }
 
-        /* Efek Gelap Background saat Sidebar kebuka */
+        /* Overlay Gelap Background saat Sidebar kebuka */
         .sidebar-overlay {
             display: none;
             position: fixed;
@@ -106,7 +104,19 @@
         /* Komponen Kartu */
         .card { background: rgba(26, 32, 44, 0.9); padding: 20px; border-radius: 12px; border-left: 4px solid #d4af37; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); backdrop-filter: blur(5px); }
         h2 { color: #d4af37; margin-bottom: 15px; border-bottom: 1px solid #4a5568; padding-bottom: 5px; }
-        .btn-gold { background: #d4af37; color: #121212; padding: 10px 15px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 5px; transition: 0.2s; }
+        
+        .btn-gold { 
+            background: #d4af37; 
+            color: #121212; 
+            padding: 10px 15px; 
+            border: none; 
+            border-radius: 6px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin: 5px; 
+            transition: 0.2s; 
+            position: relative;
+        }
         .btn-gold:hover { background: #f3cf65; }
 
         /* --- Fitur (1) Minggu Ini --- */
@@ -117,8 +127,8 @@
 
         /* --- Fitur (3) Persembahan Interaktif --- */
         .kantong-area { display: flex; justify-content: center; gap: 40px; margin: 30px 0; }
-        .kantong-box { text-align: center; cursor: pointer; transition: 0.3s; }
-        .kantong-box:hover { transform: scale(1.1); }
+        .kantong-box { text-align: center; cursor: pointer; transition: 0.3s; position: relative; padding: 10px; border-radius: 8px; }
+        .kantong-box:hover { transform: scale(1.1); background: rgba(255,255,255,0.05); }
         .kantong-icon { font-size: 4rem; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
         .qris-display { display: none; margin-top: 20px; text-align: center; }
         .qris-img { max-width: 250px; border: 5px solid white; border-radius: 10px; }
@@ -134,7 +144,7 @@
         /* --- Fitur (6) Kritik & Saran --- */
         .form-control { width: 100%; padding: 12px; background: #11141d; border: 1px solid #4a5568; border-radius: 8px; color: white; outline: none; margin-bottom: 12px; resize: vertical; }
         .ai-status { color: #ed64a6; font-style: italic; margin-bottom: 10px; font-size: 0.9rem; }
-        .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; }
+        .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; position: relative; }
 
         /* GELEMBUNG BALASAN AI (BUBBLE BOX) */
         .ai-response-box {
@@ -150,27 +160,35 @@
             animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .ai-response-box::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 30px;
-            border-width: 10px 10px 0;
-            border-style: solid;
-            border-color: #ffffff transparent;
-            display: block;
-            width: 0;
+            content: ''; position: absolute; bottom: -10px; left: 30px;
+            border-width: 10px 10px 0; border-style: solid; border-color: #ffffff transparent;
+            display: block; width: 0;
         }
-        .ai-response-title {
-            font-weight: bold;
-            color: #9333ea;
-            margin-bottom: 5px;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .ai-response-title { font-weight: bold; color: #9333ea; margin-bottom: 5px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        @keyframes popUp { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* -------------------------------------------------------------
+           CSS BARU: ANIMASI EFEK PARTIKEL SALIB (✝️) PAS TOMBOL DIPENCET 
+           ------------------------------------------------------------- */
+        .salib-partikel {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            color: #d4af37; /* Warna Emas Sakral */
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+            z-index: 9999;
+            animation: hamburSalib 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
-        @keyframes popUp {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        @keyframes hamburSalib {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                /* Bergerak acak ke atas dan menyamping sambil memudar */
+                transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2);
+                opacity: 0;
+            }
         }
     </style>
 
@@ -221,22 +239,22 @@
 </head>
 <body>
 
-    <div class="sidebar-overlay" id="overlay-layar" onclick="tutupMenuSidebar()"></div>
+    <div class="sidebar-overlay" id="overlay-layar" onclick="tutupMenuSidebar(event)"></div>
 
     <div class="hero">
-        <div class="menu-toggle" onclick="bukaMenuSidebar()">☰</div>
+        <div class="menu-toggle" onclick="bukaMenuSidebar(event)">☰</div>
         
         <h1>GEREJA KATOLIK STASI KRISTUS RAJA</h1>
         <p>Keuskupan Agung - Rumah Allah Tempat Umat Bersekutu</p>
     </div>
 
     <div class="nav-sidebar" id="sidebar-menu">
-        <button class="nav-btn active" onclick="pilihMenu('minggu-ini')">(1) Minggu Ini</button>
-        <button class="nav-btn" onclick="pilihMenu('tentang-gereja')">(2) Tentang Gereja</button>
-        <button class="nav-btn" onclick="pilihMenu('persembahan')">(3) Persembahan</button>
-        <button class="nav-btn" onclick="pilihMenu('bia')">(4) BIA</button>
-        <button class="nav-btn" onclick="pilihMenu('omk')">(5) OMK</button>
-        <button class="nav-btn" onclick="pilihMenu('kritik-saran')">(6) Kritik & Saran</button>
+        <button class="nav-btn active" onclick="pilihMenu('minggu-ini', event)">(1) Minggu Ini</button>
+        <button class="nav-btn" onclick="pilihMenu('tentang-gereja', event)">(2) Tentang Gereja</button>
+        <button class="nav-btn" onclick="pilihMenu('persembahan', event)">(3) Persembahan</button>
+        <button class="nav-btn" onclick="pilihMenu('bia', event)">(4) BIA</button>
+        <button class="nav-btn" onclick="pilihMenu('omk', event)">(5) OMK</button>
+        <button class="nav-btn" onclick="pilihMenu('kritik-saran', event)">(6) Kritik & Saran</button>
     </div>
 
     <div class="container">
@@ -246,17 +264,17 @@
                 <h2>Daftar Lagu Misa Hari Ini</h2>
                 <p style="font-size:0.9rem; color:#a0aec0; margin-bottom:12px;">*Klik tombol untuk membuka lirik lagu secara instan</p>
                 <div class="grid-buttons">
-                    <button class="btn-gold" id="btn-pembuka" onclick="tampilLirik('pembuka')">Pembuka</button>
-                    <button class="btn-gold" id="btn-persiapan" onclick="tampilLirik('persiapan')">Persiapan</button>
-                    <button class="btn-gold" id="btn-komuni" onclick="tampilLirik('komuni')">Komuni</button>
-                    <button class="btn-gold" id="btn-penutup" onclick="tampilLirik('penutup')">Penutup</button>
+                    <button class="btn-gold" id="btn-pembuka" onclick="tampilLirik('pembuka', event)">Pembuka</button>
+                    <button class="btn-gold" id="btn-persiapan" onclick="tampilLirik('persiapan', event)">Persiapan</button>
+                    <button class="btn-gold" id="btn-komuni" onclick="tampilLirik('komuni', event)">Komuni</button>
+                    <button class="btn-gold" id="btn-penutup" onclick="tampilLirik('penutup', event)">Penutup</button>
                 </div>
                 
                 <div class="grid-buttons">
-                    <button class="btn-gold" style="background:#e53e3e; color:white;" onclick="tampilLirik('mazmur')">📜 Mazmur</button>
-                    <button class="btn-gold" style="background:#b7791f; color:white;" onclick="tampilLirik('alleluya')">✨ Alleluya</button>
-                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan1')">📖 Bacaan 1 + Makna</button>
-                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan2')">📖 Bacaan 2 + Makna</button>
+                    <button class="btn-gold" style="background:#e53e3e; color:white;" onclick="tampilLirik('mazmur', event)">📜 Mazmur</button>
+                    <button class="btn-gold" style="background:#b7791f; color:white;" onclick="tampilLirik('alleluya', event)">✨ Alleluya</button>
+                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan1', event)">📖 Bacaan 1 + Makna</button>
+                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan2', event)">📖 Bacaan 2 + Makna</button>
                 </div>
 
                 <div class="pop-text-box" id="display-lirik-box"></div>
@@ -288,11 +306,11 @@
                 <p>Silakan klik pada salah satu kantong kolekte interaktif di bawah ini untuk mengumpulkan persembahan:</p>
                 
                 <div class="kantong-area">
-                    <div class="kantong-box" onclick="sentuhKantong(1)">
+                    <div class="kantong-box" onclick="sentuhKantong(1, event)">
                         <span class="kantong-icon">🦘</span>
                         <strong>Kantong I (Misa)</strong>
                     </div>
-                    <div class="kantong-box" onclick="sentuhKantong(2)">
+                    <div class="kantong-box" onclick="sentuhKantong(2, event)">
                         <span class="kantong-icon">🛍️</span>
                         <strong>Kantong II (Pembangunan)</strong>
                     </div>
@@ -345,7 +363,7 @@
                 <div class="ai-status" id="ai-info">Sistem AI Siap Menampung Kritik (Kapasitas: 0/3)</div>
                 
                 <textarea id="kritik-input" class="form-control" rows="4" placeholder="Ketik saran atau kritik Anda di sini..."></textarea>
-                <button class="btn-gold" style="width:100%; margin:0;" onclick="prosesKritikAI()">Kirim Saran</button>
+                <button class="btn-gold" style="width:100%; margin:0;" onclick="prosesKritikAI(event)">Kirim Saran</button>
                 
                 <div class="ai-response-box" id="ai-bubble-box">
                     <div class="ai-response-title">🤖 Tanggapan Asisten AI:</div>
@@ -363,33 +381,78 @@
     <script>
         let counterKritik = 0;
 
+        // FUNGSI UTAMA: MENAMPILKAN EFEK HAMBURAN EMOTICON SALIB DI SEKITAR CURSOR/CLICK
+        function efekSalibMuncrat(e) {
+            // Ambil posisi koordinat klik sentuhan layar HP / Mouse Laptop
+            let xPos = e.clientX;
+            let yPos = e.clientY;
+
+            // Jika dipencet lewat keyboard/sistem tanpa koordinat, tembak ke tengah tombol
+            if (!xPos || xPos === 0) {
+                const rect = e.target.getBoundingClientRect();
+                xPos = rect.left + (rect.width / 2);
+                yPos = rect.top + (rect.height / 2);
+            }
+
+            // Munculkan 6 partikel salib sekaligus setiap kali klik dilakukan
+            for (let i = 0; i < 6; i++) {
+                const salib = document.createElement('span');
+                salib.classList.add('salib-partikel');
+                salib.innerText = '✝️';
+
+                // Tentukan koordinat awal kemunculan salib pas di titik klik
+                salib.style.left = xPos + 'px';
+                salib.style.top = yPos + 'px';
+
+                // Atur arah hamburan acak (X ke samping, Y ke atas/bawah) lewat variabel CSS
+                const arahX = (Math.random() - 0.5) * 160 + 'px';
+                const arahY = (Math.random() - 0.7) * 160 + 'px'; // Lebih dominan melesat ke atas
+                salib.style.setProperty('--x', arahX);
+                salib.style.setProperty('--y', arahY);
+
+                document.body.appendChild(salib);
+
+                // Hapus elemen dari memori browser setelah animasi beres biar web tidak lemot
+                setTimeout(() => {
+                    salib.remove();
+                }, 800);
+            }
+        }
+
         // Fungsi Membuka Sidebar Menu Pinggir
-        function bukaMenuSidebar() {
+        function bukaMenuSidebar(e) {
+            efekSalibMuncrat(e);
             document.getElementById('sidebar-menu').classList.add('active');
             document.getElementById('overlay-layar').classList.add('active');
         }
 
         // Fungsi Menutup Sidebar Menu Pinggir
-        function tutupMenuSidebar() {
+        function tutupMenuSidebar(e) {
+            if(e) efekSalibMuncrat(e);
             document.getElementById('sidebar-menu').classList.remove('active');
             document.getElementById('overlay-layar').classList.remove('active');
         }
 
-        // Fungsi Ketika Klik Menu di Sidebar (Pindah Tab Sekaligus Tutup Sidebar)
-        function pilihMenu(idTab) {
+        // Fungsi Ketika Klik Menu di Sidebar
+        function pilihMenu(idTab, e) {
+            efekSalibMuncrat(e);
             document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             
             const targetSection = document.getElementById(idTab);
             if(targetSection) targetSection.classList.add('active');
             
-            event.currentTarget.classList.add('active');
+            e.currentTarget.classList.add('active');
             
-            // Otomatis tutup laci menunya setelah dipilih
-            tutupMenuSidebar();
+            // Tutup laci otomatis
+            setTimeout(() => {
+                document.getElementById('sidebar-menu').classList.remove('active');
+                document.getElementById('overlay-layar').classList.remove('active');
+            }, 150);
         }
 
-        function tampilLirik(jenis) {
+        function tampilLirik(jenis, e) {
+            efekSalibMuncrat(e);
             const wadahBox = document.getElementById('display-lirik-box');
             wadahBox.style.display = "block";
             if(window.lirikLagu && window.lirikLagu[jenis]) {
@@ -400,14 +463,16 @@
             wadahBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        function sentuhKantong(nomor) {
+        function sentuhKantong(nomor, e) {
+            efekSalibMuncrat(e);
             document.getElementById('qris-box').style.display = 'block';
             const teksTx = document.getElementById('tx-terimakasih');
             teksTx.style.display = 'block';
             teksTx.innerText = `TERIMA KASIH (Kantong ${nomor} Berhasil Dipilih) Berkah Dalem.`;
         }
 
-        function prosesKritikAI() {
+        function prosesKritikAI(e) {
+            efekSalibMuncrat(e);
             const inputTeks = document.getElementById('kritik-input').value.trim();
             if(!inputTeks) {
                 alert("Kotak saran tidak boleh kosong!");
