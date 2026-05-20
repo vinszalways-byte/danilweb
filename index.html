@@ -3,195 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gereja Katolik Stasi Kristus Raja</title>
+    <title>Toktik - Toko HP & Sepatu</title>
     <style>
-        /* --- Tema Seni Liturgi Katolik (Gaya Elegan & Sakral) --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Georgia, serif; }
+        /* --- Tema Toko Online Modern & Elegan --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
-        /* BACKGROUND FIX: Gambar interior Katedral Katolik yang megah (Pasti Muncul) */
-        body { 
-            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), 
-                        url('https://images.wikimedia.org/wikipedia/commons/thumb/4/47/St._John_the_Baptist_Catholic_Church_%20Savannah%29_-_interior.jpg/1200px-St._John_the_Baptist_Catholic_Church_%20Savannah%29_-_interior.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: #e2e8f0; 
-            min-height: 100vh; 
-            padding-bottom: 60px; 
-            overflow-x: hidden;
-        }
+        body { background-color: #f7fafc; color: #1a202c; padding-bottom: 60px; }
+
+        /* Header & Navigasi */
+        header { background: #1a202c; color: white; padding: 20px; text-align: center; border-bottom: 4px solid #3182ce; sticky: top; }
+        header h1 { font-size: 2.5rem; letter-spacing: 2px; color: #ebf8ff; }
+        header p { font-size: 0.9rem; color: #a0aec0; margin-top: 5px; }
+
+        /* Bar Pencarian & Filter */
+        .search-container { max-width: 1000px; margin: 25px auto; padding: 0 15px; display: flex; gap: 10px; }
+        .search-input { flex: 1; padding: 12px 20px; border: 2px solid #cbd5e0; border-radius: 8px; font-size: 1rem; outline: none; transition: 0.3s; }
+        .search-input:focus { border-color: #3182ce; box-shadow: 0 0 8px rgba(49, 130, 206, 0.2); }
         
-        /* Header Hero */
-        .hero {
-            padding: 40px 20px 20px 20px;
-            text-align: center;
-            border-bottom: 3px solid #d4af37;
-            position: relative;
-        }
-        .hero h1 { font-size: 2rem; color: #d4af37; font-family: Georgia, serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.9); padding: 0 10px; }
-        .hero p { color: #cbd5e0; margin-top: 5px; font-style: italic; text-shadow: 1px 1px 2px black; }
-
-        /* TOMBOL MENU GARIS TIGA (HAMBURGER) */
-        .menu-toggle {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 2rem;
-            color: #d4af37;
-            cursor: pointer;
-            z-index: 1001;
-            user-select: none;
-            transition: 0.3s;
-        }
-        .menu-toggle:hover { color: #f3cf65; }
-
-        /* NAVIGASI MENU DI PINGGIR (SIDEBAR) */
-        .nav-sidebar {
-            position: fixed;
-            top: 0;
-            left: -280px; 
-            width: 280px;
-            height: 100vh;
-            background: rgba(18, 18, 18, 0.98);
-            border-right: 2px solid #d4af37;
-            box-shadow: 5px 0 15px rgba(0,0,0,0.7);
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            padding: 80px 20px 20px 20px;
-            gap: 12px;
-            transition: all 0.4s cubic-bezier(0.05, 0.74, 0.2, 1);
-        }
-        .nav-sidebar.active { left: 0; }
-
-        /* Tombol Navigasi di dalam Sidebar */
-        .nav-btn { 
-            width: 100%;
-            padding: 14px 18px; 
-            font-weight: bold; 
-            color: #e2e8f0; 
-            background: #1a202c; 
-            border: 1px solid #4a5568; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            text-align: left;
-            transition: 0.3s; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
-        }
-        .nav-btn.active { color: #121212; background: #d4af37; border-color: #d4af37; }
-        .nav-btn:hover:not(.active) { background: #2d3748; border-color: #d4af37; }
-
-        /* Overlay Gelap Background saat Sidebar kebuka */
-        .sidebar-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 999;
-            backdrop-filter: blur(2px);
-        }
-        .sidebar-overlay.active { display: block; }
-
-        /* Komponen Konten */
-        .container { max-width: 800px; margin: 30px auto 0 auto; padding: 0 16px; }
-        .content-section { display: none; animation: fadeIn 0.5s ease; }
-        .content-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        /* Komponen Kartu */
-        .card { background: rgba(26, 32, 44, 0.9); padding: 20px; border-radius: 12px; border-left: 4px solid #d4af37; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); backdrop-filter: blur(5px); }
-        h2 { color: #d4af37; margin-bottom: 15px; border-bottom: 1px solid #4a5568; padding-bottom: 5px; }
+        /* Area Utama / Grid Produk */
+        .main-container { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
+        .section-title { font-size: 1.5rem; margin-bottom: 15px; border-left: 5px solid #3182ce; padding-left: 10px; color: #2d3748; }
         
-        .btn-gold { 
-            background: #d4af37; 
-            color: #121212; 
-            padding: 10px 15px; 
-            border: none; 
-            border-radius: 6px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            margin: 5px; 
-            transition: 0.2s; 
-        }
-        .btn-gold:hover { background: #f3cf65; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px; }
 
-        /* --- Fitur (1) Minggu Ini --- */
-        .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 15px; }
-        .pop-text-box { background: #11141d; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px dashed #d4af37; display: none; white-space: pre-line; }
-        .tata-perayaan { background: #2d3748; padding: 15px; border-radius: 8px; margin-top: 15px; }
-        .doa-item { margin-bottom: 12px; padding-left: 10px; border-left: 2px solid #a0aec0; }
+        /* Komponen Kartu Produk */
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: transform 0.3s, box-shadow: 0.3s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        
+        .image-container { width: 100%; height: 200px; background: #edf2f7; position: relative; }
+        .product-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Badge Status (Sell / Sold Out) */
+        .status-badge { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+        .status-sell { background: #c6f6d5; color: #22543d; }
+        .status-sold { background: #fed7d7; color: #742a2a; }
 
-        /* --- Fitur (3) Persembahan Interaktif --- */
-        .kantong-area { display: flex; justify-content: center; gap: 40px; margin: 30px 0; }
-        .kantong-box { text-align: center; cursor: pointer; transition: 0.3s; padding: 10px; border-radius: 8px; }
-        .kantong-box:hover { transform: scale(1.1); background: rgba(255,255,255,0.05); }
-        .kantong-icon { font-size: 4rem; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
-        .qris-display { display: none; margin-top: 20px; text-align: center; }
-        .qris-img { max-width: 250px; border: 5px solid white; border-radius: 10px; }
-        .terima-kasih-text { display: none; color: #48bb78; font-size: 1.5rem; font-weight: bold; margin-top: 15px; text-align: center; }
+        .product-info { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-name { font-size: 1.1rem; font-weight: bold; color: #2d3748; margin-bottom: 8px; }
+        .product-price { font-size: 1.2rem; color: #3182ce; font-weight: 700; margin-bottom: 15px; margin-top: auto; }
 
-        /* --- Fitur (4 & 5) Galeri Foto --- */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
-        .gallery-card { background: #2d3748; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-        .gallery-img { width: 100%; height: 150px; object-fit: cover; background: #4a5568; }
-        .gallery-info { padding: 12px; }
-        .gallery-date { font-size: 0.8rem; color: #cbd5e0; font-style: italic; }
+        /* Tombol Hubungi / Beli via WA */
+        .btn-buy { display: block; width: 100%; text-align: center; padding: 10px; background: #25d366; color: white; font-weight: bold; border-radius: 6px; text-decoration: none; transition: 0.2s; }
+        .btn-buy:hover { background: #1ebd58; }
+        .btn-sold-out { background: #a0aec0; color: #e2e8f0; pointer-events: none; }
 
-        /* --- Fitur (6) Kritik & Saran --- */
-        .form-control { width: 100%; padding: 12px; background: #11141d; border: 1px solid #4a5568; border-radius: 8px; color: white; outline: none; margin-bottom: 12px; resize: vertical; }
-        .ai-status { color: #ed64a6; font-style: italic; margin-bottom: 10px; font-size: 0.9rem; }
-        .btn-wa { background: #25d366; color: white; padding: 12px; border-radius: 8px; text-align: center; display: none; text-decoration: none; font-weight: bold; }
-
-        /* GELEMBUNG BALASAN AI (BUBBLE BOX) */
-        .ai-response-box {
-            display: none;
-            position: relative;
-            background: #ffffff;
-            color: #1a202c;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 20px;
-            font-weight: 500;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .ai-response-box::after {
-            content: ''; position: absolute; bottom: -10px; left: 30px;
-            border-width: 10px 10px 0; border-style: solid; border-color: #ffffff transparent;
-            display: block; width: 0;
-        }
-        .ai-response-title { font-weight: bold; color: #9333ea; margin-bottom: 5px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
-        @keyframes popUp { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
-        /* -------------------------------------------------------------
-           CSS FIX: ANIMASI SALIB NON-STOP LANGSUNG KELUAR DI ATAS LAYAR
-           ------------------------------------------------------------- */
-        .salib-partikel {
-            position: fixed;
-            pointer-events: none;
-            font-size: 1.8rem; /* Sedikit diperbesar biar jelas */
-            z-index: 99999;
-            animation: hamburSalib 0.7s ease-out forwards;
-        }
-        @keyframes hamburSalib {
-            0% {
-                transform: translate(-50%, -50%) scale(0.4);
-                opacity: 1;
-            }
-            100% {
-                transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.2);
-                opacity: 0;
-            }
-        }
+        /* Status Loading */
+        .loading-text { text-align: center; font-size: 1.2rem; color: #718096; width: 100%; grid-column: 1 / -1; padding: 40px 0; }
     </style>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
+        // Menggunakan project Firebase milikmu yang sudah aktif ("gereja-825c4")
         const firebaseConfig = {
             apiKey: "AIzaSyD7nh_7pnFBa7ZBIKJ_j8gePk9a1tSc0-o",
             authDomain: "gereja-825c4.firebaseapp.com",
@@ -205,309 +69,127 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-        const misaRef = ref(db, "misa_minggu_ini");
+        const produkRef = ref(db, "toktik_produk");
 
-        onValue(misaRef, (snapshot) => {
+        // Simpan data produk secara global agar fitur pencarian bisa membaca datanya
+        window.listProdukGlobal = [];
+
+        // Tarik data secara realtime dari Firebase
+        onValue(produkRef, (snapshot) => {
             const data = snapshot.val();
+            window.listProdukGlobal = [];
+            
             if(data) {
-                window.lirikLagu = {
-                    pembuka: data.lagu_pembuka || "Lirik Lagu Pembuka Belum Diatur.",
-                    persiapan: data.lagu_persiapan || "Lirik Lagu Persiapan Persembahan Belum Diatur.",
-                    komuni: data.lagu_komuni || "Lirik Lagu Komuni Belum Diatur.",
-                    penutup: data.lagu_penutup || "Lirik Lagu Penutup Belum Diatur.",
-                    mazmur: data.teks_mazmur || "Teks Tanggapan Mazmur Belum Diatur.",
-                    alleluya: data.teks_alleluya || "Teks Bait Pengantar Injil / Alleluya Belum Diatur.",
-                    bacaan1: `[BACAAN I]\n${data.bacaan_satu || 'Teks Belum Diatur'}\n\n[MAKNA BACAAN I]\n${data.makna_bacaan_satu || 'Makna Belum Diatur'}`,
-                    bacaan2: `[BACAAN II]\n${data.bacaan_dua || 'Teks Belum Diatur'}\n\n[MAKNA BACAAN II]\n${data.makna_bacaan_dua || 'Makna Belum Diatur'}`
-                };
-                document.getElementById('btn-pembuka').innerText = `Pembuka (No: ${data.no_pembuka || '-'})`;
-                document.getElementById('btn-persiapan').innerText = `Persiapan (No: ${data.no_persiapan || '-'})`;
-                document.getElementById('btn-komuni').innerText = `Komuni (No: ${data.no_komuni || '-'})`;
-                document.getElementById('btn-penutup').innerText = `Penutup (No: ${data.no_penutup || '-'})`;
+                // Mengubah objek database Firebase menjadi struktur array javascript
+                for(let key in data) {
+                    window.listProdukGlobal.push({
+                        id: key,
+                        nama: data[key].nama || "Produk Tanpa Nama",
+                        harga: data[key].harga || "0",
+                        foto: data[key].foto || "https://images.unsplash.com/photo-1560343090-f0409e92791a?q=80&w=400",
+                        kategori: data[key].kategori || "hp", // 'hp' atau 'sepatu'
+                        status: data[key].status || "sell" // 'sell' atau 'sold out'
+                    });
+                }
             }
+            // Tampilkan produk ke layar
+            renderProduk(window.listProdukGlobal);
         });
-
-        window.kirimKritikFirebase = function(teksKritik) {
-            const kritikRef = ref(db, "kritik_saran");
-            push(kritikRef, { isi: teksKritik, waktu: Date.now() });
-        };
     </script>
 </head>
 <body>
 
-    <div class="sidebar-overlay" id="overlay-layar" onclick="tutupMenuSidebar(event)"></div>
+    <header>
+        <h1>TOKTIK</h1>
+        <p>Toko Online Gadget & Sepatu Branded Kakak Gua</p>
+    </header>
 
-    <div class="hero">
-        <div class="menu-toggle" onclick="bukaMenuSidebar(event)">☰</div>
-        
-        <h1>GEREJA KATOLIK STASI KRISTUS RAJA</h1>
-        <p>Keuskupan Agung - Rumah Allah Tempat Umat Bersekutu</p>
+    <div class="search-container">
+        <input type="text" id="input-cari" class="search-input" placeholder="Cari HP iPhone, Samsung, atau Sepatu Keren di sini..." oninput="jalankanFiturCari()">
     </div>
 
-    <div class="nav-sidebar" id="sidebar-menu">
-        <button class="nav-btn active" onclick="pilihMenu('minggu-ini', event)">(1) Minggu Ini</button>
-        <button class="nav-btn" onclick="pilihMenu('tentang-gereja', event)">(2) Tentang Gereja</button>
-        <button class="nav-btn" onclick="pilihMenu('persembahan', event)">(3) Persembahan</button>
-        <button class="nav-btn" onclick="pilihMenu('bia', event)">(4) BIA</button>
-        <button class="nav-btn" onclick="pilihMenu('omk', event)">(5) OMK</button>
-        <button class="nav-btn" onclick="pilihMenu('kritik-saran', event)">(6) Kritik & Saran</button>
-    </div>
-
-    <div class="container">
-
-        <div class="content-section active" id="minggu-ini">
-            <div class="card">
-                <h2>Daftar Lagu Misa Hari Ini</h2>
-                <p style="font-size:0.9rem; color:#a0aec0; margin-bottom:12px;">*Klik tombol untuk membuka lirik lagu secara instan</p>
-                <div class="grid-buttons">
-                    <button class="btn-gold" id="btn-pembuka" onclick="tampilLirik('pembuka', event)">Pembuka</button>
-                    <button class="btn-gold" id="btn-persiapan" onclick="tampilLirik('persiapan', event)">Persiapan</button>
-                    <button class="btn-gold" id="btn-komuni" onclick="tampilLirik('komuni', event)">Komuni</button>
-                    <button class="btn-gold" id="btn-penutup" onclick="tampilLirik('penutup', event)">Penutup</button>
-                </div>
-                
-                <div class="grid-buttons">
-                    <button class="btn-gold" style="background:#e53e3e; color:white;" onclick="tampilLirik('mazmur', event)">📜 Mazmur</button>
-                    <button class="btn-gold" style="background:#b7791f; color:white;" onclick="tampilLirik('alleluya', event)">✨ Alleluya</button>
-                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan1', event)">📖 Bacaan 1 + Makna</button>
-                    <button class="btn-gold" style="background:#3182ce; color:white;" onclick="tampilLirik('bacaan2', event)">📖 Bacaan 2 + Makna</button>
-                </div>
-
-                <div class="pop-text-box" id="display-lirik-box"></div>
-            </div>
-
-            <div class="card">
-                <h2>Tata Perayaan Ekaristi (TPE) & Doa Misa</h2>
-                <div class="tata-perayaan">
-                    <div class="doa-item"><strong>1. Ritus Pembuka:</strong> Tanda Salib, Tobat, Tuhan Kasihanilah Kami, Madah Kemuliaan, Doa Kolekta.</div>
-                    <div class="doa-item"><strong>2. Liturgi Sabda:</strong> Bacaan I, Mazmur Tanggapan, Bacaan II, Bait Pengantar Injil, Injil Mulia, Homili, Syahadat Aku Percaya, Doa Umat.</div>
-                    <div class="doa-item"><strong>3. Liturgi Ekaristi:</strong> Doa Persiapan Persembahan, Prefasi, Kudus Kudus, Doa Syukur Agung (DSA), Doa Bapa Kami, Doa Damai, Pemecahan Roti (Anak Domba Allah), Penerimaan Sakramen Komuni Kudus.</div>
-                    <div class="doa-item"><strong>4. Ritus Penutup:</strong> Doa Pasca-Komuni, Berkat Pengutusan Kudus, Amanat Pengutusan.</div>
-                </div>
-            </div>
+    <div class="main-container">
+        <h2 class="section-title">Koleksi Smartphone / HP</h2>
+        <div class="products-grid" id="grid-hp">
+            <div class="loading-text">Menghubungkan ke database Toktik...</div>
         </div>
 
-        <div class="content-section" id="tentang-gereja">
-            <div class="card">
-                <h2>Profil Stasi Kristus Raja</h2>
-                <p><strong>Alamat:</strong> Area Pelayanan Wilayah/Stasi Kristus Raja.</p>
-                <br>
-                <p><strong>Sejarah & Tanggal Peresmian:</strong> Stasi Kristus Raja dibangun atas dasar semangat swadaya umat Katolik setempat yang merindukan pusat peribadatan dan perayaan Sakramen Ekaristi yang lebih dekat. Diresmikan secara agung oleh Uskup Diosesan pada tanggal pesta nama pelindung paroki/stasi Kristus Raja Semesta Alam.</p>
-            </div>
+        <h2 class="section-title">Koleksi Sepatu Keren</h2>
+        <div class="products-grid" id="grid-sepatu">
+            <div class="loading-text">Menghubungkan ke database Toktik...</div>
         </div>
-
-        <div class="content-section" id="persembahan">
-            <div class="card">
-                <h2>Kotak Persembahan Digital Umat</h2>
-                <p>Silakan klik pada salah satu kantong kolekte interaktif di bawah ini untuk mengumpulkan persembahan:</p>
-                
-                <div class="kantong-area">
-                    <div class="kantong-box" onclick="sentuhKantong(1, event)">
-                        <span class="kantong-icon">🦘</span>
-                        <strong>Kantong I (Misa)</strong>
-                    </div>
-                    <div class="kantong-box" onclick="sentuhKantong(2, event)">
-                        <span class="kantong-icon">🛍️</span>
-                        <strong>Kantong II (Pembangunan)</strong>
-                    </div>
-                </div>
-
-                <div class="terima-kasih-text" id="tx-terimakasih">TERIMA KASIH ;)</div>
-
-                <div class="qris-display" id="qris-box">
-                    <p style="margin-bottom:10px; font-weight:bold; color:#f6e05e;">Scan QRIS Resmi Stasi Kristus Raja:</p>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=GerejaKristusRajaPersembahan" class="qris-img" alt="QRIS Persembahan">
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section" id="bia">
-            <div class="card">
-                <h2>Galeri & Kegiatan BIA</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-card">
-                        <img src="https://images.unsplash.com/photo-1484662020986-75935d2ebc66?q=80&w=400" class="gallery-img">
-                        <div class="gallery-info">
-                            <h4>Mewarnai Gambar Santo-Santa</h4>
-                            <p class="gallery-date">Tanggal: 10 Mei 2026</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section" id="omk">
-            <div class="card">
-                <h2>Galeri & Kegiatan OMK</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-card">
-                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=400" class="gallery-img">
-                        <div class="gallery-info">
-                            <h4>Latihan Koor Agung Stasi</h4>
-                            <p class="gallery-date">Tanggal: 12 Mei 2026</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section" id="kritik-saran">
-            <div class="card">
-                <h2>Kotak Suara Umat Bersama AI</h2>
-                <p style="margin-bottom:12px; font-size:0.9rem; color:#cbd5e0;">Sampaikan saran demi kemajuan pelayanan administrasi & liturgi Stasi kita.</p>
-                
-                <div class="ai-status" id="ai-info">Sistem AI Siap Menampung Kritik (Kapasitas: 0/3)</div>
-                
-                <textarea id="kritik-input" class="form-control" rows="4" placeholder="Ketik saran atau kritik Anda di sini..."></textarea>
-                <button class="btn-gold" style="width:100%; margin:0;" onclick="prosesKritikAI(event)">Kirim Saran</button>
-                
-                <div class="ai-response-box" id="ai-bubble-box">
-                    <div class="ai-response-title">🤖 Tanggapan Asisten AI:</div>
-                    <span id="ai-reply-text">Balasan AI disini...</span>
-                </div>
-
-                <a href="https://wa.me/6285168120065" target="_blank" class="btn-wa" id="btn-wa-hubungi" style="margin-top: 15px;">
-                    🚨 AI Penuh! Klik Hubungi Kontak Person (0851-6812-0065)
-                </a>
-            </div>
-        </div>
-
     </div>
 
     <script>
-        let counterKritik = 0;
+        // Nomor WhatsApp Kakakmu (Ganti angka ini dengan nomor WA aslinya, awali kode negara 62)
+        const nomorWA_Kakak = "6285168120065"; 
 
-        // FIX SCRIPT: SEKARANG SALIBNYA DIJAMIN KELUAR TEPAT DI TITIK SENTUHAN/KLIK
-        function efekSalibMuncrat(e) {
-            let xPos, yPos;
+        function renderProduk(arrayProduk) {
+            const gridHp = document.getElementById('grid-hp');
+            const gridSepatu = document.getElementById('grid-sepatu');
 
-            // Deteksi jika disentuh pakai jari di HP (Touchscreen) atau klik mouse biasa
-            if (e.touches && e.touches.length > 0) {
-                xPos = e.touches[0].clientX;
-                yPos = e.touches[0].clientY;
-            } else {
-                xPos = e.clientX;
-                yPos = e.clientY;
-            }
+            // Reset tampilan awal
+            gridHp.innerHTML = "";
+            gridSepatu.innerHTML = "";
 
-            // Fallback pengaman jika koordinat bernilai 0 atau eror
-            if (!xPos || xPos === 0) {
-                const rect = e.target.getBoundingClientRect();
-                xPos = rect.left + (rect.width / 2);
-                yPos = rect.top + (rect.height / 2);
-            }
+            let adaHp = false;
+            let adaSepatu = false;
 
-            // Tembakkan 6 partikel salib memancar acak keluar
-            for (let i = 0; i < 6; i++) {
-                const salib = document.createElement('span');
-                salib.classList.add('salib-partikel');
-                salib.innerText = '✝️';
+            arrayProduk.forEach(item => {
+                // Atur tampilan badge status berdasarkan data Firebase ('sell' atau 'sold out')
+                const isSoldOut = item.status.toLowerCase() === "sold out";
+                const badgeClass = isSoldOut ? "status-badge status-sold" : "status-badge status-sell";
+                const badgeTeks = isSoldOut ? "Sold Out" : "Ready";
 
-                // Pasang koordinat tepat pada titik sentuh
-                salib.style.left = xPos + 'px';
-                salib.style.top = yPos + 'px';
+                // Format link teks otomatis buat dikirim langsung ke chat WhatsApp kakakmu
+                const teksPesanan = encodeURIComponent(`Halo Toktik, saya mau tanya/beli barang ini:\n\nNama: ${item.nama}\nHarga: ${item.harga}\nStatus: ${badgeTeks}`);
+                const linkWA = `https://wa.me/${nomorWA_Kakak}?text=${teksPesanan}`;
 
-                // Arah hamburan acak kesamping dan keatas
-                const arahX = (Math.random() - 0.5) * 150 + 'px';
-                const arahY = (Math.random() - 0.7) * 150 + 'px';
-                salib.style.setProperty('--x', arahX);
-                salib.style.setProperty('--y', arahY);
+                // Atur tombol beli atau jadikan mati jika habis (Sold Out)
+                const tombolHtml = isSoldOut 
+                    ? `<span class="btn-buy btn-sold-out">Habis Terjual</span>`
+                    : `<a href="${linkWA}" target="_blank" class="btn-buy">💬 Hubungi & Beli</a>`;
 
-                document.body.appendChild(salib);
+                // Cetak struktur HTML kartu produk online shop
+                const kartuHtml = `
+                    <div class="product-card">
+                        <div class="image-container">
+                            <span class="${badgeClass}">${badgeTeks}</span>
+                            <img src="${item.foto}" class="product-img" alt="${item.nama}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">${item.nama}</div>
+                            <div class="product-price">${item.harga}</div>
+                            ${tombolHtml}
+                        </div>
+                    </div>
+                `;
 
-                // Otomatis hapus element dari RAM browser setelah animasi selesai
-                setTimeout(() => {
-                    salib.remove();
-                }, 700);
-            }
+                // Pisahkan penempatan barang otomatis ke dalam baris kelompok masing-masing
+                if (item.kategori.toLowerCase() === "hp") {
+                    gridHp.innerHTML += kartuHtml;
+                    adaHp = true;
+                } else if (item.kategori.toLowerCase() === "sepatu") {
+                    gridSepatu.innerHTML += kartuHtml;
+                    adaSepatu = true;
+                }
+            });
+
+            // Tampilkan pemberitahuan jika pencarian kosong/tidak ditemukan
+            if(!adaHp) gridHp.innerHTML = `<div class="loading-text">Tidak ada produk HP yang cocok.</div>`;
+            if(!adaSepatu) gridSepatu.innerHTML = `<div class="loading-text">Tidak ada produk Sepatu yang cocok.</div>`;
         }
 
-        // Jalankan efek kesemua elemen button secara global agar anti-gagal
-        document.addEventListener('click', function(e) {
-            if (e.target.tagName === 'BUTTON' || e.target.closest('.kantong-box') || e.target.classList.contains('menu-toggle')) {
-                efekSalibMuncrat(e);
-            }
-        });
-
-        function bukaMenuSidebar(e) {
-            document.getElementById('sidebar-menu').classList.add('active');
-            document.getElementById('overlay-layar').classList.add('active');
-        }
-
-        function tutupMenuSidebar(e) {
-            document.getElementById('sidebar-menu').classList.remove('active');
-            document.getElementById('overlay-layar').classList.remove('active');
-        }
-
-        function pilihMenu(idTab, e) {
-            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        // LOGIKA KETIKAN FITUR PENCARIAN 
+        function jalankanFiturCari() {
+            const kataKunci = document.getElementById('input-cari').value.toLowerCase().trim();
             
-            const targetSection = document.getElementById(idTab);
-            if(targetSection) targetSection.classList.add('active');
-            
-            e.currentTarget.classList.add('active');
-            
-            setTimeout(() => {
-                document.getElementById('sidebar-menu').classList.remove('active');
-                document.getElementById('overlay-layar').classList.remove('active');
-            }, 150);
-        }
+            // Filter barang yang namanya mengandung kata kunci ketikan pembeli
+            const hasilFilter = window.listProdukGlobal.filter(produk => {
+                return produk.nama.toLowerCase().includes(kataKunci);
+            });
 
-        function tampilLirik(jenis, e) {
-            const wadahBox = document.getElementById('display-lirik-box');
-            wadahBox.style.display = "block";
-            if(window.lirikLagu && window.lirikLagu[jenis]) {
-                wadahBox.innerText = window.lirikLagu[jenis];
-            } else {
-                wadahBox.innerText = "Teks belum diatur di database Firebase.";
-            }
-            wadahBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function sentuhKantong(nomor, e) {
-            document.getElementById('qris-box').style.display = 'block';
-            const teksTx = document.getElementById('tx-terimakasih');
-            teksTx.style.display = 'block';
-            teksTx.innerText = `TERIMA KASIH (Kantong ${nomor} Berhasil Dipilih) Berkah Dalem.`;
-        }
-
-        function prosesKritikAI(e) {
-            const inputTeks = document.getElementById('kritik-input').value.trim();
-            if(!inputTeks) {
-                alert("Kotak saran tidak boleh kosong!");
-                return;
-            }
-
-            if(typeof window.kirimKritikFirebase === 'function') {
-                window.kirimKritikFirebase(inputTeks);
-            }
-
-            counterKritik++;
-            
-            const bubbleBox = document.getElementById('ai-bubble-box');
-            const replyText = document.getElementById('ai-reply-text');
-            
-            const daftarBalasanAI = [
-                `Terima kasih atas sarannya mengenai "${inputTeks}". Saran ini telah disimpan di database gereja-825c4 dan akan segera ditinjau oleh Dewan Stasi demi peningkatan pelayanan umat. Berkah Dalem!`,
-                `Saran kedua Anda telah berhasil diverifikasi oleh sistem AI Gereja. Kami sangat mengapresiasi kepedulian Anda terhadap perkembangan Stasi Kristus Raja.`,
-                `Saran ketiga diterima. Kapasitas penampungan kritik AI sekarang telah mencapai batas maksimum. Terima kasih telah berpartisipasi aktif.`
-            ];
-
-            bubbleBox.style.display = "block";
-            if(counterKritik <= 3) {
-                replyText.innerText = daftarBalasanAI[counterKritik - 1];
-            }
-
-            document.getElementById('kritik-input').value = "";
-
-            if(counterKritik >= 3) {
-                document.getElementById('ai-info').innerText = "Sistem AI Penuh! (Kapasitas: 3/3)";
-                document.getElementById('ai-info').style.color = "#f56565";
-                document.getElementById('btn-wa-hubungi').style.display = "block";
-            } else {
-                document.getElementById('ai-info').innerText = `Sistem AI Siap Menampung Kritik (Kapasitas: ${counterKritik}/3)`;
-            }
+            renderProduk(hasilFilter);
         }
     </script>
 </body>
